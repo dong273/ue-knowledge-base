@@ -209,22 +209,20 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", type=Path, required=True)
     parser.add_argument("--source", type=Path, default=config.DEFAULT_SOURCE_DIR)
-    parser.add_argument("--model", default=config.MODEL_NAME)
+    parser.add_argument("--model", default=None)
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
+    target = config.resolve_model(args.model)
 
-    from sentence_transformers import SentenceTransformer
-
-    model = SentenceTransformer(args.model, local_files_only=True)
-    model.max_seq_length = 512
+    model = config.load_model(target, offline=True, max_seq_length=512)
     chunks = collect_markdown(args.source, tokenizer=model.tokenizer)
     chunk_token_counts = [token_count(chunk["text"], model.tokenizer) for chunk in chunks]
     unbalanced_fences = sum(not has_balanced_fences(chunk["text"]) for chunk in chunks)
     if args.build:
         build_index(
             source_dir=args.source, chroma_dir=args.db,
-            model_name=args.model, embedder=model, force=True,
+            model_name=target, embedder=model, force=True,
             progress=lambda message: print(message, file=sys.stderr),
         )
 
@@ -233,28 +231,28 @@ def main(argv=None) -> int:
     tune = [entry for entry in all_queries if entry["split"] == "tune"]
     natural_zh = [entry for entry in all_queries if entry["split"] == "natural_zh"]
 
-    vector = evaluate_profile(heldout, "vector", args.db, args.model, model)
-    hybrid = evaluate_profile(heldout, "hybrid", args.db, args.model, model)
-    tune_vector = evaluate_profile(tune, "vector", args.db, args.model, model)
-    tune_hybrid = evaluate_profile(tune, "hybrid", args.db, args.model, model)
-    natural_vector = evaluate_profile(natural_zh, "vector", args.db, args.model, model)
-    natural_hybrid = evaluate_profile(natural_zh, "hybrid", args.db, args.model, model)
+    vector = evaluate_profile(heldout, "vector", args.db, target, model)
+    hybrid = evaluate_profile(heldout, "hybrid", args.db, target, model)
+    tune_vector = evaluate_profile(tune, "vector", args.db, target, model)
+    tune_hybrid = evaluate_profile(tune, "hybrid", args.db, target, model)
+    natural_vector = evaluate_profile(natural_zh, "vector", args.db, target, model)
+    natural_hybrid = evaluate_profile(natural_zh, "hybrid", args.db, target, model)
 
     # Warm first, then measure complete public query() calls on this machine.
     hot_text = "角色移动 速度衰减"
-    query(hot_text, top_k=5, chroma_dir=args.db, model_name=args.model, embedder=model)
+    query(hot_text, top_k=5, chroma_dir=args.db, model_name=target, embedder=model)
     timings = []
     for _ in range(30):
         start = time.perf_counter()
-        query(hot_text, top_k=5, chroma_dir=args.db, model_name=args.model, embedder=model)
+        query(hot_text, top_k=5, chroma_dir=args.db, model_name=target, embedder=model)
         timings.append(time.perf_counter() - start)
     p95 = statistics.quantiles(timings, n=20)[18]
-    cold = measure_cold_cli(args.model, args.db)
+    cold = measure_cold_cli(target, args.db)
 
     generation = load_current(args.db)
     overhead = (generation / "bm25.json").stat().st_size
     overhead += (REPO_ROOT / "src/ue_knowledge/glossary.json").stat().st_size
-    model_bytes = cached_model_bytes(args.model)
+    model_bytes = cached_model_bytes(config.model_identity(target))
     gates = {
         "heldout_zh_recall_at_3": rate(hybrid, "zh", "heldout") >= 0.80,
         "zh_gain_20pp": rate(hybrid, "zh", "heldout") - rate(vector, "zh", "heldout") >= 0.20,
@@ -278,7 +276,7 @@ def main(argv=None) -> int:
         # loops should use a persistent process / ue-kb serve.
         "cold_cli_query_under_15s": cold < 15.0,
         "default_model_about_100mb": (
-            args.model == config.MODEL_NAME
+            target == config.MODEL_NAME
             and model_bytes is not None
             and 80 * 1024 * 1024 <= model_bytes <= 150 * 1024 * 1024
         ),

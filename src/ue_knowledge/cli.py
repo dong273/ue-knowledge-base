@@ -25,6 +25,9 @@ from .query import format_results, query, query_envelope
 
 HF_MIRROR = "https://hf-mirror.com"
 
+# Shared --model help: the flag is optional so UE_KB_MODEL can apply.
+_MODEL_HELP = "Hub repo id or local model directory (default: UE_KB_MODEL, else the built-in model)"
+
 
 def _emit(payload, json_mode: bool) -> None:
     if json_mode:
@@ -168,7 +171,10 @@ def _info(args: argparse.Namespace) -> dict:
         "generation": generation.name,
         "manifest": manifest,
         "stale": stale,
-        "model_matches": manifest["embedding"]["model"] == args.model,
+        "model_matches": (
+            manifest["embedding"]["model"]
+            == config.model_identity(config.resolve_model(args.model))
+        ),
     }
 
 
@@ -254,7 +260,10 @@ def _mcp_smoke(args: argparse.Namespace) -> dict:
                 "arguments": {"query": args.mcp_smoke_query, "top_k": 3},
             },
         })
-    command = [sys.executable, "-m", "ue_knowledge.cli", "serve", "--model", args.model]
+    command = [
+        sys.executable, "-m", "ue_knowledge.cli", "serve",
+        "--model", config.resolve_model(args.model),
+    ]
     if args.db:
         command.extend(["--db", str(config.chroma_dir(args.db))])
     environment = {**os.environ, "PYTHONIOENCODING": "utf-8"}
@@ -375,7 +384,14 @@ def _download_model_once(model_name: str) -> None:
 
 
 def cmd_download_model(args: argparse.Namespace) -> int:
-    model_name = args.model or config.MODEL_NAME
+    model_name = config.resolve_model(args.model)
+    if config.is_local_model(model_name):
+        _emit(
+            {"model": model_name, "cached": True} if args.json
+            else "[✓] 模型已存在于本地目录，无需下载。",
+            args.json,
+        )
+        return 0
     print(f"[*] 下载模型: {model_name}（首次约 100MB）", file=sys.stderr)
     try:
         _download_model_once(model_name)
@@ -442,7 +458,7 @@ def main(argv: list[str] | None = None) -> int:
     build = subcommands.add_parser("build", help="build or sync the index")
     build.add_argument("--source", help="corpus directory")
     build.add_argument("--db", help="index root")
-    build.add_argument("--model", default=config.MODEL_NAME)
+    build.add_argument("--model", default=None, help=_MODEL_HELP)
     build.add_argument("--force", action="store_true")
     build.add_argument("--append", action="store_true", help="sync additions, edits and deletions")
     build.add_argument("--online", action="store_true")
@@ -459,7 +475,7 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("query")
     search.add_argument("--top-k", type=int, default=5)
     search.add_argument("--db")
-    search.add_argument("--model", default=config.MODEL_NAME)
+    search.add_argument("--model", default=None, help=_MODEL_HELP)
     search.add_argument("--profile", choices=("hybrid", "vector"), default="hybrid")
     search.add_argument(
         "--demote-frontmatter", action="store_true",
@@ -499,7 +515,7 @@ def main(argv: list[str] | None = None) -> int:
         help="named index: public=<PUBLIC_INDEX> or project=<PROJECT_INDEX>",
     )
     federated.add_argument("--top-k", type=int, default=5)
-    federated.add_argument("--model", default=config.MODEL_NAME)
+    federated.add_argument("--model", default=None, help=_MODEL_HELP)
     federated.add_argument("--profile", choices=("hybrid", "vector"), default="hybrid")
     federated.add_argument("--demote-frontmatter", action="store_true")
     federated.add_argument("--online", action="store_true")
@@ -509,14 +525,14 @@ def main(argv: list[str] | None = None) -> int:
     info = subcommands.add_parser("info", help="show manifest and index health")
     info.add_argument("--db")
     info.add_argument("--source")
-    info.add_argument("--model", default=config.MODEL_NAME)
+    info.add_argument("--model", default=None, help=_MODEL_HELP)
     info.add_argument("--json", action="store_true")
     info.set_defaults(func=cmd_info)
 
     doctor = subcommands.add_parser("doctor", help="diagnose package, index and MCP runtime identity")
     doctor.add_argument("--source", help="corpus directory")
     doctor.add_argument("--db", help="index root")
-    doctor.add_argument("--model", default=config.MODEL_NAME)
+    doctor.add_argument("--model", default=None, help=_MODEL_HELP)
     doctor.add_argument("--mcp-smoke", action="store_true", help="exercise the local MCP stdio handshake")
     doctor.add_argument("--mcp-smoke-query", help="also verify one MCP query in the smoke check")
     doctor.add_argument("--json", action="store_true")
@@ -528,12 +544,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     serve.add_argument("--db", help="index root (default: user data dir)")
     serve.add_argument("--index", action="append", help="named index for federated MCP: name=path")
-    serve.add_argument("--model", default=config.MODEL_NAME)
+    serve.add_argument("--model", default=None, help=_MODEL_HELP)
     serve.add_argument("--top-k", type=int, default=5)
     serve.set_defaults(func=_cmd_serve)
 
     download = subcommands.add_parser("download-model", help="cache the embedding model")
-    download.add_argument("--model", default=config.MODEL_NAME)
+    download.add_argument("--model", default=None, help=_MODEL_HELP)
     download.add_argument("--json", action="store_true")
     download.set_defaults(func=cmd_download_model)
 

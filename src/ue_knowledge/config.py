@@ -1,4 +1,4 @@
-"""Shared configuration: default paths and the embedding model name."""
+"""Shared configuration: paths, embedding model location and the model loader."""
 
 import os
 import sys
@@ -9,6 +9,47 @@ from pathlib import Path
 # runs on CPU. Chinese speakers can override with --model BAAI/bge-small-zh-v1.5
 # and rebuild for better Chinese retrieval precision.
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
+
+# Overrides where the embedding model is loaded from: a Hub repo id or a local
+# directory. See resolve_model() / load_model().
+MODEL_ENV = "UE_KB_MODEL"
+
+
+def resolve_model(explicit: str | None = None, default: str = MODEL_NAME) -> str:
+    """Resolve the embedding-model location: --model > UE_KB_MODEL > default.
+
+    ``UE_KB_MODEL`` may be a Hub repo id ("BAAI/bge-small-en-v1.5") or a local
+    directory — a cached snapshot, a copied model directory, or a fully
+    network-isolated install. Keeping this resolution in one place is what
+    lets query, build, the MCP server and the scripts agree on which model a
+    run uses.
+    """
+    value = explicit or os.environ.get(MODEL_ENV) or default
+    return os.path.expanduser(str(value))
+
+
+def is_local_model(target: str) -> bool:
+    """True when ``target`` is an existing local model directory."""
+    return Path(target).expanduser().is_dir()
+
+
+def model_identity(target: str) -> str:
+    """Canonical id used to compare an index against a load location.
+
+    A Hub repo id is returned unchanged; a local cache snapshot
+    (``.../models--org--name/snapshots/<revision>``) maps back to
+    ``org/name``, so an index built from the Hub still matches when queried
+    from a local snapshot path; any other directory falls back to its name.
+    """
+    path = Path(target).expanduser()
+    if not path.is_dir():
+        return target
+    for part in reversed(path.parts):
+        if part.startswith("models--"):
+            organization, _, name = part[len("models--"):].partition("--")
+            if organization and name:
+                return f"{organization}/{name}"
+    return path.name
 
 # The corpus ships INSIDE the package as package data, so the default source
 # dir resolves identically for source checkouts, wheels and sdists — no
@@ -70,6 +111,62 @@ def offline_huggingface(enabled: bool = True):
                 os.environ.pop(key, None)
             else:
                 os.environ[key] = previous
+
+
+def force_offline() -> None:
+    """Make an already-imported HF stack honour offline mode.
+
+    ``HF_HUB_OFFLINE`` / ``TRANSFORMERS_OFFLINE`` are read into module
+    constants when huggingface_hub / transformers are first imported. A
+    process that imported them before this point (CLI module import, an
+    earlier model load, a plugin) keeps the stale values, so setting the env
+    var alone still lets sentence-transformers probe the Hub for optional
+    files such as ``processor_config.json``. On a cache-only or firewalled
+    machine that probe fails with the misleading "couldn't connect to
+    huggingface.co ... couldn't find them in the cached files" error.
+    Patching the constants closes that hole; the env vars stay set for
+    modules imported later in the same process.
+    """
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    try:
+        import huggingface_hub.constants as hub_constants
+    except ImportError:
+        pass
+    else:
+        hub_constants.HF_HUB_OFFLINE = True
+    try:
+        import transformers.utils.hub as transformers_hub
+    except ImportError:
+        pass
+    else:
+        transformers_hub._is_offline_mode = True
+
+
+def load_model(
+    target: str | None = None,
+    *,
+    default: str = MODEL_NAME,
+    offline: bool = True,
+    max_seq_length: int | None = None,
+):
+    """Load the embedding model — the single call site for every entry point.
+
+    Resolves the location through :func:`resolve_model` (so ``UE_KB_MODEL``
+    applies everywhere), enforces real offline behaviour through
+    :func:`force_offline` before the HF stack is imported, and optionally sets
+    ``max_seq_length`` for callers that need the indexed chunk window.
+    """
+    if offline:
+        force_offline()
+    from sentence_transformers import SentenceTransformer
+
+    resolved = resolve_model(target, default)
+    with offline_huggingface(offline):
+        model = SentenceTransformer(resolved, local_files_only=offline)
+    if max_seq_length is not None:
+        model.max_seq_length = max_seq_length
+    return model
 
 
 class AsciiPathError(ValueError):

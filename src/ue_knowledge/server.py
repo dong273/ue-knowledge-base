@@ -401,7 +401,7 @@ def serve_loop(
     indexes=None,
 ) -> None:
     """Run the MCP stdio loop until EOF. Testable with fake streams."""
-    selected = model_name or config.MODEL_NAME
+    selected = config.resolve_model(model_name)
     configured_indexes = {name: Path(path) for name, path in (indexes or {}).items()}
 
     # Lazy model load: the ~100MB embedding model takes ~12-14s to load,
@@ -414,10 +414,7 @@ def serve_loop(
     def ensure_embedder():
         nonlocal loaded_embedder
         if loaded_embedder is None:
-            from sentence_transformers import SentenceTransformer
-
-            with config.offline_huggingface(True):
-                loaded_embedder = SentenceTransformer(selected, local_files_only=True)
+            loaded_embedder = config.load_model(selected, offline=True)
         return loaded_embedder
 
     @lru_cache(maxsize=64)

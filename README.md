@@ -22,6 +22,8 @@ ue-kb build                     # build the index (~1 min, fully offline from he
 ue-kb query "GAS ability cooldown"
 ue-kb query "Niagara particle collision" --json   # JSON output for agents
 ue-kb query "GAS cooldown" --profile vector       # 0.4-compatible vector fallback
+UE_KB_MODEL=~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/<rev> \
+  ue-kb query "GAS cooldown"   # local model, no Hub lookups
 ```
 
 ## Query examples with evidence

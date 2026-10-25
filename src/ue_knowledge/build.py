@@ -113,13 +113,8 @@ def _existing_ids(root: Path) -> set[str]:
     return set(collection.get()["ids"])
 
 
-def _load_embedder(model_name: str, offline: bool):
-    from sentence_transformers import SentenceTransformer
-
-    with config.offline_huggingface(offline):
-        model = SentenceTransformer(model_name, local_files_only=offline)
-    model.max_seq_length = 512
-    return model
+def _load_embedder(model_name: str | None, offline: bool):
+    return config.load_model(model_name, offline=offline, max_seq_length=512)
 
 
 def _model_revision(model):
@@ -158,7 +153,7 @@ def build_index(
     """
     source = Path(source_dir) if source_dir is not None else config.source_dir()
     root = Path(chroma_dir) if chroma_dir is not None else config.chroma_dir()
-    selected_model = model_name or config.MODEL_NAME
+    selected_model = config.resolve_model(model_name)
     report = progress or (lambda _message: None)
 
     if scope not in {"public", "project"}:
@@ -256,7 +251,7 @@ def build_index(
                 "description": "UE Game Development Knowledge Base",
                 "hnsw:space": "cosine",
                 "schema_version": INDEX_SCHEMA_VERSION,
-                "embedding_model": selected_model,
+                "embedding_model": config.model_identity(selected_model),
                 "embedding_dimension": dimension,
             },
         )
@@ -294,7 +289,7 @@ def build_index(
             "built_at": utc_now(),
             "scope": scope,
             "embedding": {
-                "model": selected_model,
+                "model": config.model_identity(selected_model),
                 "revision": _model_revision(model),
                 "dimension": dimension,
                 "normalization": "l2",

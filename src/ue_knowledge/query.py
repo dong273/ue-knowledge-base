@@ -21,11 +21,9 @@ def _cached_model(model_name: str, offline: bool):
     The Python API path calls query() repeatedly; without the cache every
     call pays the full model load. CLI one-shot processes are unaffected,
     and callers that pass their own ``embedder`` bypass this entirely.
+    Location resolution and offline enforcement live in config.load_model.
     """
-    from sentence_transformers import SentenceTransformer
-
-    with config.offline_huggingface(offline):
-        return SentenceTransformer(model_name, local_files_only=offline)
+    return config.load_model(model_name, offline=offline)
 
 
 def _model(model_name: str, offline: bool, embedder):
@@ -38,16 +36,23 @@ def _check_identity(manifest: dict, model_name: str, model) -> None:
     expected = manifest["embedding"]
     actual_dimension = _embedding_dimension(model)
     actual_revision = _model_revision(model)
-    revision_mismatch = bool(expected.get("revision")) and expected.get("revision") != actual_revision
+    identity = config.model_identity(model_name)
+    # A local model directory carries no Hub commit hash, so the revision is
+    # only comparable when the loaded model actually exposes one.
+    revision_mismatch = (
+        bool(expected.get("revision"))
+        and actual_revision is not None
+        and expected.get("revision") != actual_revision
+    )
     if (
-        expected.get("model") != model_name
+        expected.get("model") != identity
         or expected.get("dimension") != actual_dimension
         or revision_mismatch
     ):
         raise IndexSchemaMismatch(
             "索引与当前 embedding 配置不匹配: "
             f"index={expected.get('model')}:{expected.get('dimension')}, "
-            f"runtime={model_name}:{actual_dimension}:{actual_revision}"
+            f"runtime={identity}:{actual_dimension}:{actual_revision}"
         )
 
 
@@ -150,7 +155,7 @@ def query(
     if top_k <= 0:
         return []
     root = Path(chroma_dir) if chroma_dir is not None else config.chroma_dir()
-    selected_model = model_name or config.MODEL_NAME
+    selected_model = config.resolve_model(model_name)
     config.check_ascii_path(root, "索引")
     generation = load_current(root)
     manifest = read_manifest(generation)

@@ -113,6 +113,39 @@ Recommendations:
 - Prefer `--json` over the human format; the human format is for terminals.
 - If the index does not exist yet: `ue-kb build` (one-time, ~1 min on CPU).
 
+## Model location override (`UE_KB_MODEL`)
+
+Every entry point — CLI, MCP server, `build` and the scripts — loads the model
+through one function (`config.load_model()`), so they all honour the same
+location. Resolution order is `--model` > `UE_KB_MODEL` > the built-in
+`BAAI/bge-small-en-v1.5`.
+
+```bash
+# Load straight from the local Hub cache snapshot: no Hub lookups at all.
+export UE_KB_MODEL="$HOME/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+ue-kb query "GAS cooldown"
+ue-kb doctor --json            # model_matches: true
+```
+
+An index built from the Hub keeps matching a local copy of the same model only
+when the identity is recoverable: either the Hub id itself (`--model
+BAAI/bge-small-en-v1.5`) or the `models--org--name/snapshots/<rev>` cache
+layout, which maps back to `org/name`. The commit-hash check runs whenever the
+loaded model exposes a revision.
+
+A directory in any other layout falls back to its directory name as the model
+id, so it is only valid for an index built from that same directory:
+
+```bash
+UE_KB_MODEL=/models/bge-small-en-v1.5 ue-kb build --db /data/uekb
+UE_KB_MODEL=/models/bge-small-en-v1.5 ue-kb query "GAS cooldown" --db /data/uekb
+# Pointing that directory at a Hub-built index fails the identity check on purpose.
+```
+
+Offline mode is enforced at load time, including the case where the Hugging
+Face stack was imported before `HF_HUB_OFFLINE` was set, so a cache-only or
+firewalled machine does not fall back to a Hub probe.
+
 ## Codex CLI
 
 Codex (OpenAI Codex CLI, 0.147+) reads project-level MCP servers from

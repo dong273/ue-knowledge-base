@@ -22,6 +22,8 @@ ue-kb build                     # 构建索引（约 1 分钟，之后完全离�
 ue-kb query "GAS ability cooldown"   # 语义检索
 ue-kb query "Niagara particle collision" --json   # JSON 输出，给 Agent 用
 ue-kb query "GAS cooldown" --profile vector       # 回退到 0.4 纯向量行为
+UE_KB_MODEL=~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/<rev> \
+  ue-kb query "GAS cooldown"   # 指定本地模型目录，不访问 Hub
 ```
 
 ## 查询实例与证据

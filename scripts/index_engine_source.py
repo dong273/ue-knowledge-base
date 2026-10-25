@@ -11,6 +11,10 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from ue_knowledge import config  # noqa: E402
+
 # ── Paths ──────────────────────────────────────────────────────────────────
 ENGINE_ROOT = Path(os.environ.get("UE_ENGINE_ROOT", "E:/UE_5.7"))
 GAS_SOURCE = ENGINE_ROOT / "Engine/Plugins/Runtime/GameplayAbilities/Source"
@@ -207,11 +211,11 @@ def scan_modules(roots: list[Path]) -> list[dict]:
 
 def merge_into_knowledge_base(documents: list[dict]):
     """Add extracted API docs to the existing ChromaDB collection."""
-    from sentence_transformers import SentenceTransformer
     import chromadb
 
-    print(f"\n[*] Loading model: {MODEL_NAME}")
-    model = SentenceTransformer(MODEL_NAME, local_files_only=True)
+    selected_model = config.resolve_model(default=MODEL_NAME)
+    print(f"\n[*] Loading model: {selected_model}")
+    model = config.load_model(selected_model, offline=True)
 
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
     try:
