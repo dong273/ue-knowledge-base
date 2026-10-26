@@ -102,11 +102,14 @@ ue-kb query "GAS ability cooldown" --envelope --engine-version 5.8 --json
 - The MCP tool accepts the same argument: `ue_kb_query(query, envelope=true,
   engine_version="5.8")`.
 
-What the corpus is verified for (2026-10 state): the 31 domain topics are
-verified on **5.7.4** (engine source, plus compile/runtime evidence where
-marked); `ue-engine-5-8-migration` is verified against Epic's official 5.8
-release notes (`epic_docs`, concept/workflow claims only — no compile or
-runtime testing). A 5.8 project therefore gets real 5.8 answers for
+What the corpus is verified for (2026-10 state): the original 31 domain
+topics are verified on **5.7.4** (engine source, plus compile/runtime
+evidence where marked); `ue-engine-5-8-migration` is verified against Epic's
+official 5.8 release notes (`epic_docs`, concept/workflow claims only — no
+compile or runtime testing); `ue-editor-python-automation` and the
+project-derived reference pages added with it are **pending review**
+(`human_required`, project observations on 5.7.4 — usable as experience, not
+as verified API reference). A 5.8 project therefore gets real 5.8 answers for
 migration questions and honest `unverified_for_requested` flags on domain
 knowledge, which is the intended trade-off: no silent re-tagging.
 

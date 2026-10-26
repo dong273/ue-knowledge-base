@@ -44,6 +44,11 @@
     {"language":"en","split":"tune","text":"TSoftObjectPtr async asset loading"},
     {"language":"zh","split":"heldout","text":"数据资产和数据表"},
     {"language":"zh","split":"tune","text":"软引用异步加载资源"}]},
+  {"topic":"ue-editor-python-automation","queries":[
+    {"language":"en","split":"tune","text":"editor Python probe API before mutating assets"},
+    {"language":"en","split":"heldout","text":"Blueprint graph authoring from Python typed pins compile"},
+    {"language":"zh","split":"tune","text":"编辑器脚本怎么安全批量改资产"},
+    {"language":"zh","split":"heldout","text":"Python 建图失败怎么回滚关卡"}]},
   {"topic":"ue-editor-tools","queries":[
     {"language":"en","split":"heldout","text":"Editor Utility Widget batch assets"},
     {"language":"en","split":"tune","text":"detail customization property editor"},

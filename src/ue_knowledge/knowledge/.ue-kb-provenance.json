@@ -514,6 +514,30 @@
       ],
       "verified_at": "2026-08-24"
     },
+    "ue-character-movement/references/two-d-half-platformer-movement.md": {
+      "knowledge_id": "uekb.4c5be535a98c06e1f656a981",
+      "scope": "public",
+      "content_sha256": "715c604496fe89f18f1c24fe2c8f35bbd0fc94deebc5dc6c77e5837dd7ebaeb1",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:movement-tuning-runs"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
     "ue-code-review/SKILL.md": {
       "audit_status": "verified",
       "claim_types": [
@@ -730,6 +754,150 @@
       ],
       "verified_at": "2026-08-24"
     },
+    "ue-data-assets-tables/references/user-defined-struct-datatables.md": {
+      "knowledge_id": "uekb.e11d04926d742b6d64366b46",
+      "scope": "public",
+      "content_sha256": "fe2fd5a3e1ecf9364b7db88e794ff0c7893dc0b4e434b43240624495a54c5c40",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:datatable-authoring-runs"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
+    "ue-editor-python-automation/SKILL.md": {
+      "knowledge_id": "uekb.a59433a470a061b5146778b8",
+      "scope": "public",
+      "content_sha256": "3d9a1c15093ee73a6d94a71726bbec88fc2aebdddb5c439ce65c91909d4cab39",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:editor-python-runs"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
+    "ue-editor-python-automation/references/api-capability-probing.md": {
+      "knowledge_id": "uekb.9f77109c551a574221cd2c69",
+      "scope": "public",
+      "content_sha256": "4c875994ec2034154bf81c84e8d47a5144d66af7c113a16f224000c86bb46767",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:api-probe-records"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
+    "ue-editor-python-automation/references/blueprint-graph-authoring.md": {
+      "knowledge_id": "uekb.42901a82a4e2c0aa438219ad",
+      "scope": "public",
+      "content_sha256": "640bb639dc0ffc1743fcd8658cc41d96064a88c10b53ffc0338d238e916b337a",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:blueprint-automation-runs"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
+    "ue-editor-python-automation/references/editor-file-bridge.md": {
+      "knowledge_id": "uekb.fabfec4b45b9d81aa6d61dc3",
+      "scope": "public",
+      "content_sha256": "a2075e3021fc851c3886a50e2fdf3e95a5dff655420fb9a481fd0339319730ac",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:file-bridge-sessions"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
+    "ue-editor-python-automation/references/level-authoring-transactions.md": {
+      "knowledge_id": "uekb.8e53f4a58d416ac6a2ed82b8",
+      "scope": "public",
+      "content_sha256": "2d8b21651dba53093c613d6c8eb7bd1ac316b4a06cf7ef3297d870dc94f36f89",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:level-build-transactions"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
     "ue-editor-tools/SKILL.md": {
       "audit_status": "verified",
       "claim_types": [
@@ -805,6 +973,30 @@
         "compile_test"
       ],
       "verified_at": "2026-08-24"
+    },
+    "ue-editor-tools/references/editor-asset-batch-operations.md": {
+      "knowledge_id": "uekb.51d5655483ea85ae8fb26516",
+      "scope": "public",
+      "content_sha256": "33607656963a0217f544073c38b0074fd4104ba8349a8d6c74c730ea68f89b3f",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:asset-batch-runs"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
     },
     "ue-editor-tools/references/editor-module-setup.md": {
       "audit_status": "verified",
@@ -1620,6 +1812,30 @@
       ],
       "verified_at": "2026-08-24"
     },
+    "ue-materials-rendering/references/virtual-shadow-map-budgets.md": {
+      "knowledge_id": "uekb.34bee777cb7cce42ec49c15b",
+      "scope": "public",
+      "content_sha256": "e237713bdc1a905333531a79b874d1568ff988636f6cb993ea81cb34d7c01e4c",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:vsm-page-pool-sessions"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
     "ue-module-build-system/SKILL.md": {
       "audit_status": "verified",
       "claim_types": [
@@ -1704,6 +1920,30 @@
         "compile_test"
       ],
       "verified_at": "2026-08-23"
+    },
+    "ue-module-build-system/references/package-cook-verification.md": {
+      "knowledge_id": "uekb.ea7a22dda808893c4df3a055",
+      "scope": "public",
+      "content_sha256": "249361bf17c1917617ae6fe7b088271851ce8bd28b2460c1d77d804865ef6666",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:packaging-runs"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
     },
     "ue-module-build-system/references/windows-non-ascii-project-paths.md": {
       "audit_status": "verified",
@@ -2006,6 +2246,30 @@
         "compile_test"
       ],
       "verified_at": "2026-08-24"
+    },
+    "ue-physics-collision/references/physical-mechanism-patterns.md": {
+      "knowledge_id": "uekb.c3027c1ff75f90235be120d1",
+      "scope": "public",
+      "content_sha256": "e5b8d55383e6f25199600bdd53eb057bc00f0e4f53d76f9941b5073370e94d14",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:mechanism-playtests"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
     },
     "ue-physics-collision/references/runtime-collision-refresh.md": {
       "audit_status": "pending",
@@ -2499,6 +2763,30 @@
       ],
       "verified_at": "2026-10-04"
     },
+    "ue-testing-debugging/references/external-window-capture.md": {
+      "knowledge_id": "uekb.66e79ed0b2b9b699c1847cda",
+      "scope": "public",
+      "content_sha256": "a23f70e426a38819eee8f2d2751322b9783d27bb0ab83e14a57931096adf0889",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:window-capture-runs"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
+    },
     "ue-testing-debugging/references/fresh-pie-negative-evidence.md": {
       "audit_status": "verified",
       "claim_types": [
@@ -2538,6 +2826,30 @@
       "validation_ids": [],
       "verification": [],
       "verified_at": "2026-10-04"
+    },
+    "ue-testing-debugging/references/pie-route-harness.md": {
+      "knowledge_id": "uekb.2ffc43d1fd4ef946d0f2858b",
+      "scope": "public",
+      "content_sha256": "27a973e1d463ac840201dc40accbbba85539d65002fc0b8a9aa0adb96a63814c",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:pie-route-runs"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
     },
     "ue-testing-debugging/references/pie-visual-capture-channels.md": {
       "audit_status": "pending",
@@ -2676,6 +2988,30 @@
         "compile_test"
       ],
       "verified_at": "2026-08-24"
+    },
+    "ue-ui-umg-slate/references/text-render-cjk-glyphs.md": {
+      "knowledge_id": "uekb.92c8d6299af25050b5d634c8",
+      "scope": "public",
+      "content_sha256": "55bc06836c1bd3ff4a84d3c7da6066d17ae152101263deee10eb86536f0db7b1",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "verification": [
+        "human_required"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "ProjectObservation:blockout-signage-checks"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "pending",
+      "human_evidence": "not_run"
     },
     "ue-ui-umg-slate/references/widget-types.md": {
       "audit_status": "verified",

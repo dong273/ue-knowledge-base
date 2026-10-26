@@ -13,7 +13,7 @@ new dependencies.
 Tools:
   ue_kb_query     — hybrid semantic search (top hits with raw_score/rank)
   ue_kb_info      — index status: generation, chunk count, model, schema
-  ue_kb_topics    — the 31 topic identifiers (canonical + aliases)
+  ue_kb_topics    — the 33 topic identifiers (canonical + aliases)
   ue_kb_glossary  — terminology expansion table (topic -> canonical/aliases/identifiers)
 
 Resources:

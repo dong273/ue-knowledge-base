@@ -96,7 +96,7 @@ proposes classifications; reviewers must set `non_claim`, `concept`,
 `api_contract`, `runtime_behavior`, or `human_outcome` and attach the evidence
 required by that disposition. Its hashes must match the current corpus, every
 document must be reviewed, and every linked compile/runtime/human result must
-pass. The scaffold intentionally fails this command until all 90 documents
+pass. The scaffold intentionally fails this command until all 119 documents
 have real review decisions; that failure is the release blocker, not a
 successful release result.
 

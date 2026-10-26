@@ -367,7 +367,7 @@ def coverage_for_hits(
     Refusals come from generic signals, never from specific queries:
 
     - ``project_private_question`` — possessive framing around a project
-      artifact (我的项目 / 本项目 / my project…) that a public corpus cannot
+      artifact (my project / our save file / the same phrasing in any language)
       answer by construction.
     - ``out_of_corpus_terms`` — the query's own salient terms are mostly
       absent from the corpus vocabulary (grounding from

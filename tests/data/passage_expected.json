@@ -638,5 +638,25 @@
         "heading": "PCG and world building changes in UE 5.8 / Non-destructive manual editing with Data Overrides"
       }
     ]
+  },
+  {
+    "query": "Blueprint graph authoring from Python typed pins compile",
+    "topic": "ue-editor-python-automation",
+    "expected": [
+      {
+        "source": "ue-editor-python-automation/references/blueprint-graph-authoring.md",
+        "heading": "Authoring Blueprint graphs from Python / Typed pins first"
+      }
+    ]
+  },
+  {
+    "query": "Python 建图失败怎么回滚关卡",
+    "topic": "ue-editor-python-automation",
+    "expected": [
+      {
+        "source": "ue-editor-python-automation/references/level-authoring-transactions.md",
+        "heading": "Transactional level authoring from Python / Rename-backup transactions instead of delete-then-spawn"
+      }
+    ]
   }
 ]

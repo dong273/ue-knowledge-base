@@ -104,5 +104,10 @@
   "检索": ["retrieval", "query"],
   "分数": ["score"],
   "手动覆盖": ["manual", "override"],
-  "手动编辑": ["manual", "editing"]
+  "手动编辑": ["manual", "editing"],
+  "编辑器脚本": ["editor", "python", "script"],
+  "蓝图自动化": ["blueprint", "automation"],
+  "批量资产": ["asset", "batch"],
+  "横版": ["platformer"],
+  "平面约束": ["plane", "constraint"]
 }

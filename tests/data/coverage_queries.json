@@ -390,5 +390,40 @@
     "expected_scope": "public",
     "expected_coverage": "supported",
     "expected_source_contains": "ue-engine-5-8-migration"
+  },
+  {
+    "category": "chapter",
+    "query": "编辑器 Python 怎么探测 API 是否存在",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-editor-python-automation"
+  },
+  {
+    "category": "chapter",
+    "query": "Blueprint Graph 从 Python 创建并编译",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-editor-python-automation"
+  },
+  {
+    "category": "natural_zh",
+    "query": "PIE 里用 add_movement_input 驱动角色跑路线",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-testing-debugging"
+  },
+  {
+    "category": "confusable",
+    "query": "2.5D 横版角色锁 Y 轴平面移动",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-character-movement"
+  },
+  {
+    "category": "chapter",
+    "query": "Cook 打包后 Editor-only 插件怎么确认没进包",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-module-build-system"
   }
 ]
