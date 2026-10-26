@@ -134,6 +134,14 @@ def _tool_definitions(top_k_default: int) -> list[dict]:
                         "default": False,
                         "description": "Return coverage and provenance metadata with the hits.",
                     },
+                    "engine_version": {
+                        "type": "string",
+                        "description": (
+                            "With envelope=true: engine version the caller is "
+                            "developing against (e.g. '5.8'). Each hit is marked "
+                            "verified/unverified_for_requested for that version."
+                        ),
+                    },
                 },
                 "required": ["query"],
             },
@@ -363,6 +371,12 @@ def _call_tool(
     top_k = arguments.get("top_k", top_k_default)
     profile = arguments.get("profile", "hybrid")
     envelope = bool(arguments.get("envelope", False))
+    engine_version = arguments.get("engine_version")
+    if engine_version is not None and not isinstance(engine_version, str):
+        return {
+            "content": [{"type": "text", "text": "engine_version must be a string like '5.8'"}],
+            "isError": True,
+        }
     try:
         query_embedder = embedder if embedder is not None else (
             embedder_loader() if envelope and embedder_loader is not None else None
@@ -375,6 +389,7 @@ def _call_tool(
                 model_name=model_name,
                 embedder=query_embedder,
                 profile=profile,
+                engine_version=engine_version,
             )
             if envelope
             else search(query_text, int(top_k), profile)

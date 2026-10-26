@@ -22,13 +22,15 @@ ue-kb build                     # 构建索引（约 1 分钟，之后完全离�
 ue-kb query "GAS ability cooldown"   # 语义检索
 ue-kb query "Niagara particle collision" --json   # JSON 输出，给 Agent 用
 ue-kb query "GAS cooldown" --profile vector       # 回退到 0.4 纯向量行为
+ue-kb query "GAS ability cooldown" --envelope --engine-version 5.8 \
+  --json                                          # 覆盖状态 + 逐条引擎版本验证结论
 UE_KB_MODEL=~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/<rev> \
   ue-kb query "GAS cooldown"   # 指定本地模型目录，不访问 Hub
 ```
 
 ## 查询实例与证据
 
-下面摘自仓库保存的[检索验证记录](validation/artifacts/coverage-wave06.json)，并非本次运行的新结果。
+下面摘自仓库保存的[检索验证记录](validation/artifacts/coverage-wave07.json)，并非本次运行的新结果。
 
 | 查询 | 已记录的首条来源 | 覆盖状态 |
 | --- | --- | --- |

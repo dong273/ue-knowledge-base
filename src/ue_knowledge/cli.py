@@ -98,16 +98,27 @@ def cmd_build(args: argparse.Namespace) -> int:
 
 def cmd_query(args: argparse.Namespace) -> int:
     try:
-        search = query_envelope if args.envelope else query
-        results = search(
-            args.query,
-            top_k=args.top_k,
-            chroma_dir=config.chroma_dir(args.db),
-            model_name=args.model,
-            offline=not args.online,
-            profile=args.profile,
-            demote_frontmatter=args.demote_frontmatter,
-        )
+        if args.envelope:
+            results = query_envelope(
+                args.query,
+                top_k=args.top_k,
+                chroma_dir=config.chroma_dir(args.db),
+                model_name=args.model,
+                offline=not args.online,
+                profile=args.profile,
+                demote_frontmatter=args.demote_frontmatter,
+                engine_version=getattr(args, "engine_version", None),
+            )
+        else:
+            results = query(
+                args.query,
+                top_k=args.top_k,
+                chroma_dir=config.chroma_dir(args.db),
+                model_name=args.model,
+                offline=not args.online,
+                profile=args.profile,
+                demote_frontmatter=args.demote_frontmatter,
+            )
     except Exception as exc:
         return _fail(exc, args.json)
     if args.envelope:
@@ -484,6 +495,10 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument(
         "--envelope", action="store_true",
         help="return a versioned coverage/provenance envelope (JSON)",
+    )
+    search.add_argument(
+        "--engine-version",
+        help="with --envelope: mark each hit verified/unverified for this UE version (e.g. 5.8)",
     )
     search.add_argument("--online", action="store_true")
     search.add_argument("--json", action="store_true")

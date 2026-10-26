@@ -99,5 +99,8 @@
   "边界": ["boundary", "streaming"],
   "提前加载": ["streaming"],
   "大地图": ["open world", "streaming", "level"],
-  "世界分区数据层": ["World Partition", "UWorldPartitionSubsystem"]
+  "世界分区数据层": ["World Partition", "UWorldPartitionSubsystem"],
+  "混合检索": ["retrieval", "query", "score"],
+  "检索": ["retrieval", "query"],
+  "分数": ["score"]
 }

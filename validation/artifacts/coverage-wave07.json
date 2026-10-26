@@ -1,0 +1,922 @@
+{
+  "schema_version": 2,
+  "datasets": [
+    {
+      "dataset": "coverage_queries.json",
+      "queries": 50,
+      "failures": 0,
+      "categories": [
+        "chapter",
+        "confusable",
+        "natural_zh",
+        "off_domain",
+        "project_private",
+        "unsupported"
+      ],
+      "unsupported_queries": 12,
+      "unsupported_false_positives": 0,
+      "unsupported_false_positive_rate": 0.0
+    },
+    {
+      "dataset": "coverage_heldout.json",
+      "queries": 49,
+      "failures": 0,
+      "categories": [
+        "chapter",
+        "confusable",
+        "natural_zh",
+        "off_domain",
+        "project_private"
+      ],
+      "unsupported_queries": 22,
+      "unsupported_false_positives": 0,
+      "unsupported_false_positive_rate": 0.0
+    }
+  ],
+  "queries": 99,
+  "failures": 0,
+  "pass": true,
+  "results": [
+    {
+      "category": "chapter",
+      "query": "TestEqual TestTrue TestFalse UE_RETURN_ON_ERROR",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-testing-debugging",
+      "expected_heading_contains": "Assertions",
+      "observed_coverage": "supported",
+      "top_source": "ue-testing-debugging/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "Fresh PIE 没有日志不能算通过，需要什么负向证据",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-testing-debugging",
+      "expected_heading_contains": "Fresh PIE Negative",
+      "observed_coverage": "supported",
+      "top_source": "ue-testing-debugging/references/fresh-pie-negative-evidence.md"
+    },
+    {
+      "category": "unsupported",
+      "query": "白盒关卡首次游玩引导可发现性如何自动验证",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "unsupported",
+      "query": "示例项目 H1 Bead 首次游玩可发现性",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "natural_zh",
+      "query": "Automation 测试怎样验证断言",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-testing-debugging",
+      "observed_coverage": "supported",
+      "top_source": "ue-testing-debugging/SKILL.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "运行时创建组件为什么要 RegisterComponent 和 AddInstanceComponent",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-actor-component-architecture",
+      "expected_heading_contains": "Runtime components",
+      "observed_coverage": "supported",
+      "top_source": "ue-actor-component-architecture/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "TMap Find 返回的指针在修改容器后还能保存吗",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-cpp-foundations",
+      "expected_heading_contains": "TMap",
+      "observed_coverage": "supported",
+      "top_source": "ue-cpp-foundations/references/container-patterns.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "软引用 RequestAsyncLoad 完成后如何通过 TSoftObjectPtr Get",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-data-assets-tables",
+      "observed_coverage": "supported",
+      "top_source": "ue-data-assets-tables/references/asset-loading-patterns.md"
+    },
+    {
+      "category": "confusable",
+      "query": "远程客户端应该读取 GameMode 还是 GameState",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-gameplay-framework",
+      "observed_coverage": "supported",
+      "top_source": "ue-gameplay-framework/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "Enhanced Input AddMappingContext BindAction ETriggerEvent",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-input-system",
+      "observed_coverage": "supported",
+      "top_source": "ue-input-system/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "APawn 调用 AddMovementInput 为什么没有自动移动",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-character-movement",
+      "expected_heading_contains": "Choose the movement owner",
+      "observed_coverage": "supported",
+      "top_source": "ue-character-movement/references/movement-pipeline.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "SetActorEnableCollision 开启后组件仍然 NoCollision 怎么排查",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-physics-collision",
+      "observed_coverage": "supported",
+      "top_source": "ue-physics-collision/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "AsyncSaveGameToSlot 已调度是否代表保存成功",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-serialization-savegames",
+      "expected_heading_contains": "Prefer async operations",
+      "observed_coverage": "supported",
+      "top_source": "ue-serialization-savegames/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "AsyncTask ENamedThreads GameThread TWeakObjectPtr",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-async-threading",
+      "observed_coverage": "supported",
+      "top_source": "ue-async-threading/references/threading-patterns.md"
+    },
+    {
+      "category": "confusable",
+      "query": "MoveTo 返回成功是否代表 AI 已经到达目标",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-ai-navigation",
+      "expected_heading_contains": "Movement requests",
+      "observed_coverage": "supported",
+      "top_source": "ue-ai-navigation/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "Mass ForEachEntityChunk UE5.7 是否还要传 EntityManager",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-mass-entity",
+      "expected_heading_contains": "Iterate chunks",
+      "observed_coverage": "supported",
+      "top_source": "ue-mass-entity/references/mass-entity-patterns.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "Experience 系统是 UE GameFeatures 核心类型还是项目层架构",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-game-features/references/experience-system.md",
+      "expected_heading_contains": "Experience-Style Project Layer",
+      "observed_coverage": "supported",
+      "top_source": "ue-game-features/references/experience-system.md"
+    },
+    {
+      "category": "confusable",
+      "query": "LoadStreamLevel 调用返回是否代表关卡已经可见",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-world-level-streaming",
+      "expected_heading_contains": "Latent requests",
+      "observed_coverage": "supported",
+      "top_source": "ue-world-level-streaming/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "Montage_Play 返回非零是否代表动画槽位已经正确播放",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-animation-system",
+      "expected_heading_contains": "Montage requests",
+      "observed_coverage": "supported",
+      "top_source": "ue-animation-system/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "PlaySoundAtLocation 调用后没有声音能否算播放成功",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-audio-system",
+      "expected_heading_contains": "One-shot requests",
+      "observed_coverage": "supported",
+      "top_source": "ue-audio-system/references/audio-setup-patterns.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "SetScalarParameterValue 调用成功但材质没有变化 ParameterName FName parameter identity",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-materials-rendering",
+      "expected_heading_contains": "Parameter identity",
+      "observed_coverage": "supported",
+      "top_source": "ue-materials-rendering/references/material-parameter-reference.md"
+    },
+    {
+      "category": "confusable",
+      "query": "Niagara Component Active 是否代表粒子已经可见",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-niagara-effects",
+      "expected_heading_contains": "Component control",
+      "observed_coverage": "supported",
+      "top_source": "ue-niagara-effects/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "Level Sequence Play 调用返回是否代表 Camera Cut 已经完成",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-sequencer-cinematics",
+      "expected_heading_contains": "Playback state",
+      "observed_coverage": "supported",
+      "top_source": "ue-sequencer-cinematics/references/sequencer-patterns.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "UE 5.7 plugin Marketplace static list availability price compatibility changes why expires",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-plugin-installation/references/free-ue57-plugins-2026.md",
+      "expected_heading_contains": "Current-source requirement",
+      "observed_coverage": "supported",
+      "top_source": "ue-plugin-installation/references/free-ue57-plugins-2026.md"
+    },
+    {
+      "category": "chapter",
+      "query": "RegisterCustomClassLayout StartupModule ShutdownModule unregister detail customization",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-editor-tools",
+      "expected_heading_contains": "Customization lifecycle",
+      "observed_coverage": "supported",
+      "top_source": "ue-editor-tools/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "PCGComponent Generate 调用返回是否代表已经生成预期 actors",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-procedural-generation",
+      "expected_heading_contains": "PCG component",
+      "observed_coverage": "supported",
+      "top_source": "ue-procedural-generation/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "Automation 测试 NotRun 能不能当 Success 证据",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-testing-debugging/references/automation-test-patterns.md",
+      "expected_heading_contains": "Test flags",
+      "observed_coverage": "supported",
+      "top_source": "ue-testing-debugging/references/automation-test-patterns.md"
+    },
+    {
+      "category": "confusable",
+      "query": "CommonActivatableWidget IsActivated 是否代表界面可见且获得焦点",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-ui-umg-slate/references/common-ui-setup.md",
+      "expected_heading_contains": "Activatable widgets",
+      "observed_coverage": "supported",
+      "top_source": "ue-ui-umg-slate/references/common-ui-setup.md"
+    },
+    {
+      "category": "confusable",
+      "query": "public project 两个独立索引 raw_score 能否直接比较",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-knowledge-rag",
+      "expected_heading_contains": "Federated query",
+      "observed_coverage": "supported",
+      "top_source": "ue-knowledge-rag/references/query-optimization.md"
+    },
+    {
+      "category": "confusable",
+      "query": "stat gpu 命令被接受是否代表性能结论成立 command acceptance captured artifacts reproducible conditions",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-testing-debugging/references/profiling-commands.md",
+      "expected_heading_contains": "Evidence boundary",
+      "observed_coverage": "supported",
+      "top_source": "ue-testing-debugging/references/profiling-commands.md"
+    },
+    {
+      "category": "chapter",
+      "query": "GameplayAbilitySpec GiveAbility ActivateAbility cooldown GE",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-gameplay-abilities",
+      "observed_coverage": "supported",
+      "top_source": "ue-gameplay-abilities/references/gas-setup-patterns.md"
+    },
+    {
+      "category": "confusable",
+      "query": "OnRep_ 变量同步回调时机 ReplicatedUsing",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-networking-replication",
+      "observed_coverage": "supported",
+      "top_source": "ue-networking-replication/references/replication-patterns.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "存档 Slot 什么时候读什么时候写",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-serialization-savegames",
+      "observed_coverage": "supported",
+      "top_source": "ue-serialization-savegames/references/save-system-architecture.md"
+    },
+    {
+      "category": "chapter",
+      "query": "PCGGraph 点云采样生成 actor 规则",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-procedural-generation",
+      "observed_coverage": "supported",
+      "top_source": "ue-gameplay-framework/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "LevelSequence CameraCuts 怎么衔接",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-sequencer-cinematics",
+      "observed_coverage": "supported",
+      "top_source": "ue-sequencer-cinematics/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "SoundCue Attenuation 距离衰减怎么配",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-audio-system",
+      "observed_coverage": "supported",
+      "top_source": "ue-audio-system/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "Unity DOTS 和 UE Mass 对比迁移",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "observed_coverage": "supported",
+      "top_source": "ue-mass-entity/SKILL.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "混合检索分数怎么解读",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-knowledge-rag",
+      "observed_coverage": "supported",
+      "top_source": "ue-knowledge-rag/references/query-optimization.md"
+    },
+    {
+      "category": "confusable",
+      "query": "Possess OnPossess 控制权转移时机",
+      "expected_scope": "public",
+      "expected_coverage": "weak",
+      "observed_coverage": "weak",
+      "top_source": "ue-gameplay-framework/SKILL.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "UserWidget 什么时候 Construct",
+      "expected_scope": "public",
+      "expected_coverage": "weak",
+      "observed_coverage": "weak",
+      "top_source": "ue-ui-umg-slate/references/widget-types.md"
+    },
+    {
+      "category": "project_private",
+      "query": "我的项目为什么打不开地图",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "我们的存档为什么损坏了",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "my project fails to package on Mac",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "本项目白盒阶段第三方资产授权怎么清理",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Blender 导入 fbx 骨架朝向错误",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Excel 导表流程",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Discord 社区运营经验",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Perforce 服务器配置教程",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "美术外包单价怎么谈",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "关卡设计师薪资水平怎么样",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "chapter",
+      "query": "CreateDefaultSubobject SetupAttachment 构造期组件默认值",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-actor-component-architecture",
+      "observed_coverage": "supported",
+      "top_source": "ue-actor-component-architecture/references/component-types.md"
+    },
+    {
+      "category": "chapter",
+      "query": "NavMesh Runtime Generation 动态障碍重建",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-ai-navigation",
+      "observed_coverage": "supported",
+      "top_source": "ue-ai-navigation/references/eqs-reference.md"
+    },
+    {
+      "category": "chapter",
+      "query": "AnimNotifyState Montage 播放大帧率同步",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-animation-system",
+      "observed_coverage": "supported",
+      "top_source": "ue-animation-system/references/anim-notify-reference.md"
+    },
+    {
+      "category": "confusable",
+      "query": "MaxWalkSpeed BrakingDeceleration 角色手感",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-character-movement",
+      "observed_coverage": "supported",
+      "top_source": "ue-character-movement/SKILL.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "裸指针评审重点看什么",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-code-review",
+      "observed_coverage": "supported",
+      "top_source": "ue-code-review/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "UPROPERTY EditAnywhere VisibleAnywhere 区别",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-cpp-foundations",
+      "observed_coverage": "supported",
+      "top_source": "ue-cpp-foundations/references/property-specifiers.md"
+    },
+    {
+      "category": "chapter",
+      "query": "PrimaryDataAsset FPrimaryAssetId 手动管理",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-data-assets-tables",
+      "observed_coverage": "supported",
+      "top_source": "ue-data-assets-tables/references/data-driven-design.md"
+    },
+    {
+      "category": "chapter",
+      "query": "EditorSubsystem 和 EngineSubsystem 生命周期差异",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "observed_coverage": "supported",
+      "top_source": "ue-actor-component-architecture/references/component-types.md"
+    },
+    {
+      "category": "chapter",
+      "query": "MassEntityTrait Processor Chunk Archetype",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-mass-entity",
+      "observed_coverage": "supported",
+      "top_source": "ue-mass-entity/references/mass-fragment-reference.md"
+    },
+    {
+      "category": "chapter",
+      "query": "Build.cs PublicDependencyModuleNames 循环依赖",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-module-build-system",
+      "observed_coverage": "supported",
+      "top_source": "ue-module-build-system/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "Server RPC Client RPC NetMulticast 可靠性",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-networking-replication",
+      "observed_coverage": "supported",
+      "top_source": "ue-networking-replication/references/rpc-decision-guide.md"
+    },
+    {
+      "category": "chapter",
+      "query": "Niagara Emitter SimulationStage GPU CPU",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-niagara-effects",
+      "observed_coverage": "supported",
+      "top_source": "ue-niagara-effects/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "Collision Profile TraceChannel BlockAll 通道",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-physics-collision",
+      "observed_coverage": "supported",
+      "top_source": "ue-physics-collision/references/collision-channel-setup.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "Marketplace 插件装到哪个目录",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-plugin-installation",
+      "observed_coverage": "supported",
+      "top_source": "ue-plugin-installation/SKILL.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "AGENTS.md 应该写什么",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "observed_coverage": "supported",
+      "top_source": "ue-knowledge-rag/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "Blank 模板创建 C++ 工程步骤",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-project-creation",
+      "observed_coverage": "supported",
+      "top_source": "ue-project-creation/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "LevelSequence Binding CameraCuts 轨道",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-sequencer-cinematics",
+      "observed_coverage": "supported",
+      "top_source": "ue-sequencer-cinematics/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "AsyncSaveGameToSlot 完成回调里能马上读吗",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-serialization-savegames",
+      "observed_coverage": "supported",
+      "top_source": "ue-serialization-savegames/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "StateTree Transition Task Event 触发",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-state-trees",
+      "observed_coverage": "supported",
+      "top_source": "ue-state-trees/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "Functional Test Automation 性能采样",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-testing-debugging",
+      "observed_coverage": "supported",
+      "top_source": "ue-testing-debugging/SKILL.md"
+    },
+    {
+      "category": "chapter",
+      "query": "World Partition HLOD 流送距离",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-world-level-streaming",
+      "observed_coverage": "supported",
+      "top_source": "ue-world-level-streaming/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "SetVectorParameterValue 运行时改颜色",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-materials-rendering",
+      "observed_coverage": "supported",
+      "top_source": "ue-materials-rendering/references/material-parameter-reference.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "枪声离得远要变小用什么",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-audio-system",
+      "observed_coverage": "supported",
+      "top_source": "ue-audio-system/SKILL.md"
+    },
+    {
+      "category": "confusable",
+      "query": "GameFeature Plugin 激活时机 AddToContext",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-game-features",
+      "observed_coverage": "supported",
+      "top_source": "ue-game-features/references/game-feature-patterns.md"
+    },
+    {
+      "category": "chapter",
+      "query": "GameplayEffect DurationPolicy Instant Period",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-gameplay-abilities",
+      "observed_coverage": "supported",
+      "top_source": "ue-gameplay-abilities/references/gameplay-effect-reference.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "AI 被墙挡住走不过去的时候怎么让它重新找一条路",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-ai-navigation",
+      "observed_coverage": "supported",
+      "top_source": "ue-ai-navigation/SKILL.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "跑步和走路两段动画之间怎么过渡得自然一点",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-animation-system",
+      "observed_coverage": "supported",
+      "top_source": "ue-animation-system/references/locomotion-setup.md"
+    },
+    {
+      "category": "project_private",
+      "query": "我的关卡里灯泡不亮怎么修",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "我们的项目打包后黑屏",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "my save file is corrupted after crash",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "本工程编译报链接错误",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "my level streaming 不工作",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Steam 创意工坊模组审核要多久",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Photoshop 法线贴图烘焙设置",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Vue 前端组件和 UMG 通信",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "webpack 打包资源配置",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Steam 云存档冲突解决",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Notion 策划需求表模板",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Trello 任务看板模板",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "首日留存漏斗分析怎么做",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "买量素材点击率怎么优化",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "差评区舆情怎么引导",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "外包美术报价单怎么写",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "Godot Area3D 信号和 UE 碰撞委托对比",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "off_domain",
+      "query": "UnrealSharp C# 托管插件和原生模块",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "H2 Bead 挡住二周目验收",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "Sprint 23 Bead 验收口径",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "Milestone H3 首次游玩可发现性",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    },
+    {
+      "category": "project_private",
+      "query": "示例白盒关卡可发现性怎么复核",
+      "expected_scope": "public",
+      "expected_coverage": "none",
+      "observed_coverage": "none",
+      "top_source": null
+    }
+  ],
+  "run": {
+    "date": "2026-10-26",
+    "index_generation": "gen-20261026T001043400902Z-c743e2aa",
+    "corpus": "99 documents / 703 chunks (repo main, built from source)",
+    "model": "BAAI/bge-small-en-v1.5",
+    "command": "python scripts/evaluate_coverage.py --db <dev-index> (default: tune + heldout datasets)"
+  }
+}

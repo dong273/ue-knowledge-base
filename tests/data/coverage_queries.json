@@ -228,5 +228,132 @@
     "expected_coverage": "supported",
     "expected_source_contains": "ue-testing-debugging/references/profiling-commands.md",
     "expected_heading_contains": "Evidence boundary"
+  },
+  {
+    "category": "chapter",
+    "query": "GameplayAbilitySpec GiveAbility ActivateAbility cooldown GE",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-gameplay-abilities"
+  },
+  {
+    "category": "confusable",
+    "query": "OnRep_ 变量同步回调时机 ReplicatedUsing",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-networking-replication"
+  },
+  {
+    "category": "natural_zh",
+    "query": "存档 Slot 什么时候读什么时候写",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-serialization-savegames"
+  },
+  {
+    "category": "chapter",
+    "query": "PCGGraph 点云采样生成 actor 规则",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-procedural-generation"
+  },
+  {
+    "category": "chapter",
+    "query": "LevelSequence CameraCuts 怎么衔接",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-sequencer-cinematics"
+  },
+  {
+    "category": "confusable",
+    "query": "SoundCue Attenuation 距离衰减怎么配",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-audio-system"
+  },
+  {
+    "category": "confusable",
+    "query": "Unity DOTS 和 UE Mass 对比迁移",
+    "expected_scope": "public",
+    "expected_coverage": "supported"
+  },
+  {
+    "category": "natural_zh",
+    "query": "混合检索分数怎么解读",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-knowledge-rag"
+  },
+  {
+    "category": "confusable",
+    "query": "Possess OnPossess 控制权转移时机",
+    "expected_scope": "public",
+    "expected_coverage": "weak"
+  },
+  {
+    "category": "natural_zh",
+    "query": "UserWidget 什么时候 Construct",
+    "expected_scope": "public",
+    "expected_coverage": "weak"
+  },
+  {
+    "category": "project_private",
+    "query": "我的项目为什么打不开地图",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "我们的存档为什么损坏了",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "my project fails to package on Mac",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "本项目白盒阶段第三方资产授权怎么清理",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Blender 导入 fbx 骨架朝向错误",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Excel 导表流程",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Discord 社区运营经验",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Perforce 服务器配置教程",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "美术外包单价怎么谈",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "关卡设计师薪资水平怎么样",
+    "expected_scope": "public",
+    "expected_coverage": "none"
   }
 ]

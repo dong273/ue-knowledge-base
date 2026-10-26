@@ -22,13 +22,15 @@ ue-kb build                     # build the index (~1 min, fully offline from he
 ue-kb query "GAS ability cooldown"
 ue-kb query "Niagara particle collision" --json   # JSON output for agents
 ue-kb query "GAS cooldown" --profile vector       # 0.4-compatible vector fallback
+ue-kb query "GAS ability cooldown" --envelope --engine-version 5.8 \
+  --json                                          # coverage + per-hit engine-version verdicts
 UE_KB_MODEL=~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/<rev> \
   ue-kb query "GAS cooldown"   # local model, no Hub lookups
 ```
 
 ## Query examples with evidence
 
-These examples come from the committed [retrieval validation record](validation/artifacts/coverage-wave06.json), not a new run in this documentation update.
+These examples come from the committed [retrieval validation record](validation/artifacts/coverage-wave07.json), not a new run in this documentation update.
 
 | Query | Recorded first source | Coverage |
 | --- | --- | --- |

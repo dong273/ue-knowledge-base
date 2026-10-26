@@ -57,7 +57,50 @@ The envelope preserves the legacy hit list under `hits` and adds a query-level
 `coverage.status` (`supported`, `weak`, or `none`) plus per-hit provenance:
 `knowledge_id`, `scope`, `engine_versions`, `verification`, `verified_at`,
 `evidence_refs`, and `audit_status`. A `none` result is a coverage signal, not
-permission to invent project facts.
+permission to invent project facts. When coverage is refused, `hits` is empty
+by design — the envelope never hands over a plausible fallback after declaring
+no coverage.
+
+`none` has three generic reasons (no query is special-cased):
+
+- `insufficient_grounding` — retrieval evidence itself is too weak
+  (raw score / lexical overlap below the calibrated ranges).
+- `out_of_corpus_terms` — the question's own salient terms are mostly absent
+  from the corpus vocabulary, or a pure spoken-Chinese question matches no
+  known phrase. Off-domain tooling (Blender, Steam policies, …) and private
+  milestone jargon land here. `coverage.grounding` carries the numbers.
+- `project_private_question` — possessive framing around a project artifact
+  (`我的项目` / `my project` / `本项目` …). A public corpus cannot answer
+  questions about *your* project by construction.
+
+Both corpus-derived signals only apply to `scope="public"`; a project index
+may legitimately hold exactly those facts.
+
+The abstention behaviour is pinned by two datasets run in CI
+(`scripts/evaluate_coverage.py`): `tests/data/coverage_queries.json` is the
+calibration split that the thresholds were tuned on, and
+`tests/data/coverage_heldout.json` is an independent split labelled by intent
+before evaluation — never re-tune thresholds against the held-out split.
+
+### Engine-version awareness
+
+When the agent is developing against a specific engine version, pass it
+through and read the per-hit verdicts instead of assuming the corpus matches:
+
+```bash
+ue-kb query "GAS ability cooldown" --envelope --engine-version 5.8 --json
+```
+
+- Each hit gains `engine_version_status`: `verified` when one of the hit's
+  `engine_versions` covers the requested version (prefix-aware: `5.7`
+  matches `5.7.4`), `unverified_for_requested` otherwise.
+- The envelope gains an `engine_version` block with `verified_hits` /
+  `total_hits`, and a `warning` when **no** hit is verified for the requested
+  version — e.g. a corpus verified on 5.7.4 asked for 5.8. Treat those hits
+  as unverified and re-check the APIs against the new version before
+  implementing.
+- The MCP tool accepts the same argument: `ue_kb_query(query, envelope=true,
+  engine_version="5.8")`.
 
 ## MCP server (recommended for agent loops)
 
@@ -70,7 +113,8 @@ MCP tool — the model loads once per session:
 ue-kb serve                 # MCP stdio server; expose as an MCP client tool
 ```
 
-- Exposes tools: `ue_kb_query(query, top_k?, profile?, envelope?)` returning the
+- Exposes tools: `ue_kb_query(query, top_k?, profile?, envelope?,
+  engine_version?)` returning the
   same hit structure as `ue-kb query --json` (including `raw_score`);
   `ue_kb_federated_query(query, top_k?, profile?, indexes?)` returns separate
   public/project groups and never compares their raw scores;

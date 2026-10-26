@@ -149,7 +149,10 @@ def test_public_no_coverage_envelope_is_an_explicit_refusal(tmp_path):
         embedder=FakeEmbedder(),
     )
     assert envelope["coverage"]["status"] == "none"
-    assert envelope["coverage"]["reason"] == "public_scope_excludes_project_facts"
+    # Generic refusal: the question's own terms are absent from the corpus
+    # vocabulary and no spoken-Chinese phrase is recognised — no per-query
+    # rule is involved.
+    assert envelope["coverage"]["reason"] == "out_of_corpus_terms"
     assert envelope["hits"] == []
 
 
@@ -244,13 +247,59 @@ def test_coverage_classification_requires_lexical_grounding_for_strong_result():
     assert coverage_for_hits([{"raw_score": 0.016, "lexical_match": False}])["status"] == "none"
     assert coverage_for_hits([{"raw_score": 0.016, "lexical_match": True}])["status"] == "weak"
     assert coverage_for_hits([{"raw_score": 0.032, "lexical_match": True}])["status"] == "supported"
+    supported = [{"raw_score": 0.032, "lexical_match": True, "lexical_overlap": 2, "query_term_count": 2}]
+    # Out-of-corpus vocabulary is a generic signal: any query whose salient
+    # terms are mostly absent from the corpus vocabulary is refused, whatever
+    # the fusion score says.
     assert coverage_for_hits(
-        [{"raw_score": 0.032, "lexical_match": True}],
-        query_text="Z" + "SWM H1 Bead 首次游玩可发现性",
+        supported,
+        query_text="示例项目 H1 Bead 首次游玩可发现性",
         scope="public",
+        grounding={
+            "ascii_terms": 2,
+            "ascii_oov_terms": ["h1", "bead"],
+            "ascii_oov_ratio": 1.0,
+            "cjk_chars": 11,
+            "zh_matches": ["项目"],
+        },
     )["status"] == "none"
+    # A long pure-CJK question with no recognised spoken-Chinese phrase is
+    # likewise refused on the same generic rule.
     assert coverage_for_hits(
-        [{"raw_score": 0.032, "lexical_match": True}],
+        supported,
         query_text="白盒关卡首次游玩引导可发现性如何自动验证",
         scope="public",
+        grounding={
+            "ascii_terms": 0,
+            "ascii_oov_terms": [],
+            "ascii_oov_ratio": None,
+            "cjk_chars": 20,
+            "zh_matches": [],
+        },
     )["status"] == "none"
+    # Possessive framing around a project artifact: public corpus cannot
+    # answer "my project" questions by construction.
+    assert coverage_for_hits(
+        supported,
+        query_text="我的项目为什么打不开地图",
+        scope="public",
+    )["reason"] == "project_private_question"
+    # The same signals never fire on a project index: it may hold those facts.
+    assert coverage_for_hits(
+        supported,
+        query_text="我的项目为什么打不开地图",
+        scope="project",
+    )["status"] == "supported"
+    # Recognised grounding keeps a well-formed question supported.
+    assert coverage_for_hits(
+        supported,
+        query_text="TMap Find 返回的指针在修改容器后还能保存吗",
+        scope="public",
+        grounding={
+            "ascii_terms": 3,
+            "ascii_oov_terms": [],
+            "ascii_oov_ratio": 0.0,
+            "cjk_chars": 9,
+            "zh_matches": ["指针"],
+        },
+    )["status"] == "supported"

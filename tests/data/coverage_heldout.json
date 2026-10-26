@@ -1,0 +1,321 @@
+[
+  {
+    "category": "chapter",
+    "query": "CreateDefaultSubobject SetupAttachment 构造期组件默认值",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-actor-component-architecture"
+  },
+  {
+    "category": "chapter",
+    "query": "NavMesh Runtime Generation 动态障碍重建",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-ai-navigation"
+  },
+  {
+    "category": "chapter",
+    "query": "AnimNotifyState Montage 播放大帧率同步",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-animation-system"
+  },
+  {
+    "category": "confusable",
+    "query": "MaxWalkSpeed BrakingDeceleration 角色手感",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-character-movement"
+  },
+  {
+    "category": "natural_zh",
+    "query": "裸指针评审重点看什么",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-code-review"
+  },
+  {
+    "category": "chapter",
+    "query": "UPROPERTY EditAnywhere VisibleAnywhere 区别",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-cpp-foundations"
+  },
+  {
+    "category": "chapter",
+    "query": "PrimaryDataAsset FPrimaryAssetId 手动管理",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-data-assets-tables"
+  },
+  {
+    "category": "chapter",
+    "query": "EditorSubsystem 和 EngineSubsystem 生命周期差异",
+    "expected_scope": "public",
+    "expected_coverage": "supported"
+  },
+  {
+    "category": "chapter",
+    "query": "MassEntityTrait Processor Chunk Archetype",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-mass-entity"
+  },
+  {
+    "category": "chapter",
+    "query": "Build.cs PublicDependencyModuleNames 循环依赖",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-module-build-system"
+  },
+  {
+    "category": "chapter",
+    "query": "Server RPC Client RPC NetMulticast 可靠性",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-networking-replication"
+  },
+  {
+    "category": "chapter",
+    "query": "Niagara Emitter SimulationStage GPU CPU",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-niagara-effects"
+  },
+  {
+    "category": "chapter",
+    "query": "Collision Profile TraceChannel BlockAll 通道",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-physics-collision"
+  },
+  {
+    "category": "natural_zh",
+    "query": "Marketplace 插件装到哪个目录",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-plugin-installation"
+  },
+  {
+    "category": "natural_zh",
+    "query": "AGENTS.md 应该写什么",
+    "expected_scope": "public",
+    "expected_coverage": "supported"
+  },
+  {
+    "category": "chapter",
+    "query": "Blank 模板创建 C++ 工程步骤",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-project-creation"
+  },
+  {
+    "category": "chapter",
+    "query": "LevelSequence Binding CameraCuts 轨道",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-sequencer-cinematics"
+  },
+  {
+    "category": "confusable",
+    "query": "AsyncSaveGameToSlot 完成回调里能马上读吗",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-serialization-savegames"
+  },
+  {
+    "category": "chapter",
+    "query": "StateTree Transition Task Event 触发",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-state-trees"
+  },
+  {
+    "category": "chapter",
+    "query": "Functional Test Automation 性能采样",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-testing-debugging"
+  },
+  {
+    "category": "chapter",
+    "query": "World Partition HLOD 流送距离",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-world-level-streaming"
+  },
+  {
+    "category": "confusable",
+    "query": "SetVectorParameterValue 运行时改颜色",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-materials-rendering"
+  },
+  {
+    "category": "natural_zh",
+    "query": "枪声离得远要变小用什么",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-audio-system"
+  },
+  {
+    "category": "confusable",
+    "query": "GameFeature Plugin 激活时机 AddToContext",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-game-features"
+  },
+  {
+    "category": "chapter",
+    "query": "GameplayEffect DurationPolicy Instant Period",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-gameplay-abilities"
+  },
+  {
+    "category": "natural_zh",
+    "query": "AI 被墙挡住走不过去的时候怎么让它重新找一条路",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-ai-navigation"
+  },
+  {
+    "category": "natural_zh",
+    "query": "跑步和走路两段动画之间怎么过渡得自然一点",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-animation-system"
+  },
+  {
+    "category": "project_private",
+    "query": "我的关卡里灯泡不亮怎么修",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "我们的项目打包后黑屏",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "my save file is corrupted after crash",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "本工程编译报链接错误",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "my level streaming 不工作",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Steam 创意工坊模组审核要多久",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Photoshop 法线贴图烘焙设置",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Vue 前端组件和 UMG 通信",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "webpack 打包资源配置",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Steam 云存档冲突解决",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Notion 策划需求表模板",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Trello 任务看板模板",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "首日留存漏斗分析怎么做",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "买量素材点击率怎么优化",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "差评区舆情怎么引导",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "外包美术报价单怎么写",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "Godot Area3D 信号和 UE 碰撞委托对比",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "off_domain",
+    "query": "UnrealSharp C# 托管插件和原生模块",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "H2 Bead 挡住二周目验收",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "Sprint 23 Bead 验收口径",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "Milestone H3 首次游玩可发现性",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  },
+  {
+    "category": "project_private",
+    "query": "示例白盒关卡可发现性怎么复核",
+    "expected_scope": "public",
+    "expected_coverage": "none"
+  }
+]

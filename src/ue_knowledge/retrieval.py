@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
+from typing import Any
 
 _WORD_RE = re.compile(r"[a-z0-9]+|[\u3400-\u9fff]", re.IGNORECASE)
 _CAMEL_RE = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
@@ -41,7 +42,19 @@ def zh_dict() -> tuple[tuple[str, tuple[str, ...]], ...]:
 
 
 _CJK_RE = re.compile(r"[\u3400-\u9fff]")
+_CJK_RUN_RE = re.compile(r"[\u3400-\u9fff]+")
 MAX_EXPANSION_TERMS = 12
+
+# English function words that carry no domain signal.  Only these are dropped
+# from the grounding term set; single CJK characters are noise by the same
+# rule as _query_terms in query.py.
+GROUNDING_STOPWORDS = frozenset("""
+a an and are as at be but by can cannot could did do does for from had has
+have how i if in into is it its may me might must my no nor not of on or our
+ours over should so than that the their then there these they this those to
+under was we were what when where which who whom why will with would you your
+again once about
+""".split())
 
 
 def _has_cjk(text: str) -> bool:
@@ -173,3 +186,99 @@ def rrf(vector_ids: list[str], lexical_ids: list[str], k: int = 60) -> list[tupl
         for rank, document_id in enumerate(ranking, 1):
             scores[document_id] += 1.0 / (k + rank)
     return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+
+
+def corpus_vocabulary(bm25_path: Path) -> frozenset[str]:
+    """Every term any chunk of this generation was indexed under."""
+    stat = bm25_path.stat()
+    index = _load_bm25(str(bm25_path), stat.st_mtime_ns)
+    return frozenset(index["postings"])
+
+
+_COMPOUND_IDENTIFIER_RE = re.compile(r"\b[A-Z]{2,}[a-z]\w*")
+
+
+def _concat_of_vocabulary(term: str, vocabulary: frozenset[str]) -> bool:
+    """pcggraph -> pcg + graph.
+
+    Concatenated identifiers written without a camel-case boundary arrive as
+    one term even when the corpus spells the parts separately; a full
+    segmentation into known vocabulary parts (each >= 3 chars, at least two
+    parts) still counts as recognizable.  Only terms that appear as an
+    acronym-led compound in the raw text (PCGGraph, TSoftObjectPtr) qualify:
+    plain words like "perforce" must not be split into per + force.
+    """
+    if len(term) < 6:
+        return False
+    reachable = {0}
+    stack = [0]
+    while stack:
+        position = stack.pop()
+        if position == len(term):
+            return True
+        for end in range(len(term), position + 2, -1):
+            if end == len(term) and position == 0:
+                continue  # the whole term alone is not a split
+            if end - position < 3:
+                break  # parts must be real words, not fragments
+            if term[position:end] in vocabulary and end not in reachable:
+                reachable.add(end)
+                stack.append(end)
+    return False
+
+
+def ground_query_terms(text: str, vocabulary: frozenset[str]) -> dict[str, Any]:
+    """Measure how much of the *original* query the corpus could know about.
+
+    Retrieval-side grounding (raw_score, lexical overlap) is computed on the
+    expanded query, so a project-private question that happens to contain a
+    UE-ish word still looks grounded.  This signal is expansion-free: the
+    salient ASCII terms must exist in the corpus vocabulary (cheap plural
+    fallback included), and spoken-Chinese phrases only count as recognised
+    when zh_dict maps them — the same phrase list expand_query uses.
+
+    Returns counts and ratios; interpretation lives in coverage_for_hits.
+    """
+    normalized = normalize(text)
+    ascii_terms = [
+        term
+        for term in terms(normalized)
+        if term.isascii() and len(term) > 1 and term not in GROUNDING_STOPWORDS
+    ]
+    compound_terms = {
+        token.casefold() for token in _COMPOUND_IDENTIFIER_RE.findall(text)
+    }
+    oov_terms = [
+        term
+        for term in ascii_terms
+        if term not in vocabulary
+        and term.rstrip("s") not in vocabulary
+        and not (
+            term in compound_terms and _concat_of_vocabulary(term, vocabulary)
+        )
+    ]
+
+    zh_matches: list[str] = []
+    phrases = sorted(
+        (phrase for phrase, _ in zh_dict() if len(phrase) >= 2),
+        key=len,
+        reverse=True,
+    )
+    cjk_chars = 0
+    for run in _CJK_RUN_RE.findall(normalized):
+        cjk_chars += len(run)
+        masked = run
+        for phrase in phrases:
+            start = 0
+            while (found := masked.find(phrase, start)) >= 0:
+                zh_matches.append(phrase)
+                masked = masked[:found] + " " * len(phrase) + masked[found + len(phrase):]
+                start = found + len(phrase)
+
+    return {
+        "ascii_terms": len(ascii_terms),
+        "ascii_oov_terms": oov_terms,
+        "ascii_oov_ratio": (len(oov_terms) / len(ascii_terms)) if ascii_terms else None,
+        "cjk_chars": cjk_chars,
+        "zh_matches": zh_matches,
+    }

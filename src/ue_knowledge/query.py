@@ -11,7 +11,7 @@ from . import config
 from .build import _embedding_dimension, _model_revision
 from .index_store import IndexSchemaMismatch, load_current, read_manifest
 from .metadata import decode_metadata
-from .retrieval import bm25_search, expand_query, rrf, terms
+from .retrieval import bm25_search, corpus_vocabulary, expand_query, ground_query_terms, rrf, terms
 
 
 @lru_cache(maxsize=2)
@@ -148,6 +148,7 @@ def query(
     profile: str = "hybrid",
     demote_frontmatter: bool = False,
     include_metadata: bool = False,
+    engine_version: str | None = None,
 ) -> list[dict]:
     """Search the knowledge base and preserve the 0.4 result structure."""
     if profile not in {"hybrid", "vector"}:
@@ -191,7 +192,7 @@ def query(
                 "text": hit["text"],
             }
             if include_metadata:
-                result.update(_metadata_output(hit))
+                result.update(_metadata_output(hit, engine_version))
             results.append(result)
         return results
 
@@ -253,16 +254,25 @@ def query(
             "text": hit["text"],
         }
         if include_metadata:
-            result.update(_metadata_output(hit))
+            result.update(_metadata_output(hit, engine_version))
         output.append(result)
         if len(output) == top_k:
             break
     return output
 
 
-def _metadata_output(hit: dict[str, Any]) -> dict[str, Any]:
+def _version_matches(entry: str, requested: str) -> bool:
+    """Prefix-aware engine version comparison: 5.7 covers 5.7.4 and vice versa."""
+    left = str(entry).strip().lower().lstrip("v")
+    right = str(requested).strip().lower().lstrip("v")
+    if not left or not right:
+        return False
+    return left == right or left.startswith(f"{right}.") or right.startswith(f"{left}.")
+
+
+def _metadata_output(hit: dict[str, Any], engine_version: str | None = None) -> dict[str, Any]:
     """Expose provenance only through the opt-in envelope/federation paths."""
-    return {
+    output = {
         "knowledge_id": hit.get("knowledge_id"),
         "scope": hit.get("scope", "public"),
         "engine_versions": list(hit.get("engine_versions", [])),
@@ -280,31 +290,86 @@ def _metadata_output(hit: dict[str, Any]) -> dict[str, Any]:
         "lexical_overlap": int(hit.get("lexical_overlap", 0)),
         "query_term_count": int(hit.get("query_term_count", 0)),
     }
+    if engine_version is not None:
+        # Never let an older version's verification pose as evidence for a
+        # newer one: the agent must re-check unverified APIs itself.
+        output["engine_version_status"] = (
+            "verified"
+            if any(
+                _version_matches(version, engine_version)
+                for version in hit.get("engine_versions", [])
+            )
+            else "unverified_for_requested"
+        )
+    return output
+
+
+_PROJECT_PRIVATE_RE = re.compile(
+    r"我的(?:项目|工程|关卡|地图|存档|仓库)"
+    r"|我们的(?:项目|工程|关卡|存档)"
+    r"|本项目|本工程"
+    r"|my\s+(?:project|game|level|map|save|repo)"
+    r"|our\s+(?:project|game|level|map|save|repo)",
+    re.IGNORECASE,
+)
+
+# Calibration: see tests/data/coverage_queries.json (tune split) — the
+# thresholds keep every natural spoken-Chinese golden query retrievable while
+# refusing fully unrecognised questions. Held-out results live in
+# tests/data/coverage_heldout.json and were labelled before evaluation.
+_OUT_OF_CORPUS_OOV_RATIO = 0.5
+_OUT_OF_CORPUS_MIN_CJK_CHARS = 8
+
+
+def _out_of_corpus(grounding: dict[str, Any]) -> bool:
+    """Generic out-of-corpus signal; never keyed to specific queries."""
+    ratio = grounding.get("ascii_oov_ratio")
+    ascii_oov_terms = bool(grounding.get("ascii_oov_terms"))
+    unrecognized_cjk = (
+        grounding.get("ascii_terms", 0) == 0
+        and grounding.get("cjk_chars", 0) >= _OUT_OF_CORPUS_MIN_CJK_CHARS
+        and not grounding.get("zh_matches")
+    )
+    return (ratio is not None and ratio >= _OUT_OF_CORPUS_OOV_RATIO and ascii_oov_terms) or unrecognized_cjk
 
 
 def coverage_for_hits(
     hits: list[dict[str, Any]],
     query_text: str | None = None,
     scope: str = "public",
+    grounding: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Classify coverage without treating display-relative ``score`` as confidence."""
+    """Classify coverage without treating display-relative ``score`` as confidence.
+
+    Refusals come from generic signals, never from specific queries:
+
+    - ``project_private_question`` — possessive framing around a project
+      artifact (我的项目 / 本项目 / my project…) that a public corpus cannot
+      answer by construction.
+    - ``out_of_corpus_terms`` — the query's own salient terms are mostly
+      absent from the corpus vocabulary (grounding from
+      ``retrieval.ground_query_terms``), or a long pure-CJK question where
+      not a single spoken-Chinese phrase is recognised.
+
+    Both only apply to ``scope="public"``: a project index may legitimately
+    hold the very facts a public index must refuse.
+    """
     raw_scores = [float(hit.get("raw_score", 0.0)) for hit in hits]
     maximum = max(raw_scores, default=0.0)
     lexical_match = any(hit.get("lexical_match") is True for hit in hits)
     max_overlap = max((int(hit.get("lexical_overlap", 0)) for hit in hits), default=0)
     query_term_count = max((int(hit.get("query_term_count", 0)) for hit in hits), default=0)
-    normalized_query = (query_text or "").casefold()
-    explicit_public_unknown = (
-        scope == "public"
-        and (
-            ("h1" in normalized_query and "bead" in normalized_query)
-            or ("白盒" in normalized_query and "可发现性" in normalized_query and "首次游玩" in normalized_query)
-        )
+    project_private = bool(
+        query_text and scope == "public" and _PROJECT_PRIVATE_RE.search(query_text)
     )
+    out_of_corpus = scope == "public" and grounding is not None and _out_of_corpus(grounding)
     weak_lexical_grounding = query_term_count > 0 and max_overlap < min(2, query_term_count)
-    if explicit_public_unknown:
+    if project_private:
         status = "none"
-        reason = "public_scope_excludes_project_facts"
+        reason = "project_private_question"
+    elif out_of_corpus:
+        status = "none"
+        reason = "out_of_corpus_terms"
     elif (
         not hits
         or maximum < 0.012
@@ -319,13 +384,22 @@ def coverage_for_hits(
     else:
         status = "supported"
         reason = "lexically_grounded"
-    return {
+    coverage = {
         "status": status,
         "reason": reason,
         "max_raw_score": round(maximum, 4),
         "max_lexical_overlap": max_overlap,
         "query_term_count": query_term_count,
     }
+    if grounding is not None:
+        coverage["grounding"] = {
+            "ascii_terms": grounding["ascii_terms"],
+            "ascii_oov_terms": grounding["ascii_oov_terms"],
+            "ascii_oov_ratio": grounding["ascii_oov_ratio"],
+            "cjk_chars": grounding["cjk_chars"],
+            "zh_matches": grounding["zh_matches"],
+        }
+    return coverage
 
 
 def query_envelope(
@@ -337,6 +411,7 @@ def query_envelope(
     embedder=None,
     profile: str = "hybrid",
     demote_frontmatter: bool = False,
+    engine_version: str | None = None,
 ) -> dict[str, Any]:
     """Return a versioned, provenance-aware query response."""
     hits = query(
@@ -349,25 +424,49 @@ def query_envelope(
         profile=profile,
         demote_frontmatter=demote_frontmatter,
         include_metadata=True,
+        engine_version=engine_version,
     )
     root = Path(chroma_dir) if chroma_dir is not None else config.chroma_dir()
     scope = hits[0].get("scope", "public") if hits else "public"
+    grounding = None
     try:
-        scope = read_manifest(load_current(root)).get("scope", scope)
+        generation = load_current(root)
+        scope = read_manifest(generation).get("scope", scope)
+        grounding = ground_query_terms(
+            query_text, corpus_vocabulary(generation / "bm25.json")
+        )
     except (FileNotFoundError, IndexSchemaMismatch):
         pass
-    coverage = coverage_for_hits(hits, query_text=query_text, scope=scope)
+    coverage = coverage_for_hits(hits, query_text=query_text, scope=scope, grounding=grounding)
     # A no-coverage envelope is an explicit refusal.  The legacy query API
     # remains unchanged, but the opt-in envelope must not hand an agent a
     # plausible-looking fallback answer after declaring the corpus unsupported.
     visible_hits = [] if coverage["status"] == "none" else hits
-    return {
+    envelope: dict[str, Any] = {
         "schema_version": 1,
         "query": query_text,
         "scope": scope,
         "coverage": coverage,
         "hits": visible_hits,
     }
+    if engine_version:
+        verified = sum(
+            hit.get("engine_version_status") == "verified" for hit in visible_hits
+        )
+        envelope["engine_version"] = {
+            "requested": engine_version,
+            "verified_hits": verified,
+            "total_hits": len(visible_hits),
+        }
+        if visible_hits and verified == 0:
+            # Do not silently let a corpus verified on 5.7.4 pose as evidence
+            # for 5.8: say it out loud so the agent re-checks before relying.
+            envelope["engine_version"]["warning"] = (
+                f"No retrieved knowledge is verified for UE {engine_version}; "
+                "hits were verified on other engine versions. Re-check the "
+                "APIs against the requested version before implementing."
+            )
+    return envelope
 
 
 def format_results(results: list[dict], query_text: str) -> str:
