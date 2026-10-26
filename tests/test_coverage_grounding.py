@@ -73,7 +73,7 @@ def test_single_char_cjk_phrases_do_not_count():
 
 
 def test_project_private_pattern_is_purely_lexical():
-    assert _PROJECT_PRIVATE_RE.search("我的项目为什么打不开地图")
+    assert _PROJECT_PRIVATE_RE.search("我的关卡为什么打不开")
     assert _PROJECT_PRIVATE_RE.search("本项目白盒阶段怎么清理")
     assert _PROJECT_PRIVATE_RE.search("my project fails to package")
     assert _PROJECT_PRIVATE_RE.search("Our Save file broke")

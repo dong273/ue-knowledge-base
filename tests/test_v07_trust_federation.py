@@ -281,13 +281,13 @@ def test_coverage_classification_requires_lexical_grounding_for_strong_result():
     # answer "my project" questions by construction.
     assert coverage_for_hits(
         supported,
-        query_text="我的项目为什么打不开地图",
+        query_text="我的关卡为什么打不开",
         scope="public",
     )["reason"] == "project_private_question"
     # The same signals never fire on a project index: it may hold those facts.
     assert coverage_for_hits(
         supported,
-        query_text="我的项目为什么打不开地图",
+        query_text="我的关卡为什么打不开",
         scope="project",
     )["status"] == "supported"
     # Recognised grounding keeps a well-formed question supported.

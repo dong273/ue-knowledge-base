@@ -70,7 +70,7 @@ no coverage.
   known phrase. Off-domain tooling (Blender, Steam policies, …) and private
   milestone jargon land here. `coverage.grounding` carries the numbers.
 - `project_private_question` — possessive framing around a project artifact
-  (`我的项目` / `my project` / `本项目` …). A public corpus cannot answer
+  (my project / our save file / equivalent possessive phrasing in any language). A public corpus cannot answer
   questions about *your* project by construction.
 
 Both corpus-derived signals only apply to `scope="public"`; a project index

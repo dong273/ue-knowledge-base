@@ -298,7 +298,7 @@
   },
   {
     "category": "project_private",
-    "query": "我的项目为什么打不开地图",
+    "query": "我的关卡为什么打不开",
     "expected_scope": "public",
     "expected_coverage": "none"
   },

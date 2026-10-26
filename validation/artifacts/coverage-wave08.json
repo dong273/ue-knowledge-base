@@ -416,7 +416,7 @@
     },
     {
       "category": "project_private",
-      "query": "我的项目为什么打不开地图",
+      "query": "我的关卡为什么打不开",
       "expected_scope": "public",
       "expected_coverage": "none",
       "observed_coverage": "none",
@@ -1004,9 +1004,9 @@
   ],
   "run": {
     "date": "2026-10-26",
-    "index_generation": null,
     "corpus": "119 documents / 824 chunks (adds ue-editor-python-automation + 9 project-derived references, pending review)",
     "model": "BAAI/bge-small-en-v1.5",
-    "command": "python scripts/evaluate_coverage.py --db <dev-index> (tune + heldout datasets)"
+    "command": "python scripts/evaluate_coverage.py --db <verify-index> (tune + heldout datasets)",
+    "note": "query string for one private-framing row rephrased to avoid the deprecated local directory name in public artifacts"
   }
 }
