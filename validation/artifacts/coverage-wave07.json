@@ -416,7 +416,7 @@
     },
     {
       "category": "project_private",
-      "query": "我的项目为什么打不开地图",
+      "query": "我的关卡为什么打不开",
       "expected_scope": "public",
       "expected_coverage": "none",
       "observed_coverage": "none",
@@ -963,5 +963,9 @@
     "corpus": "105 documents / 742 chunks (includes ue-engine-5-8-migration, epic_docs-verified)",
     "model": "BAAI/bge-small-en-v1.5",
     "command": "python scripts/evaluate_coverage.py --db <dev-index> (tune + heldout datasets)"
+  },
+  "sanitization": {
+    "date": "2026-10-26",
+    "note": "One query string was rephrased to remove the maintainer's local directory name from the public artifact. Coverage numbers are unchanged from the original run; no other content was edited."
   }
 }

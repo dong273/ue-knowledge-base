@@ -46,8 +46,10 @@ python scripts/publish_from_hermes.py --check
 
 Exclusions handled by the script:
 
-- `ue-baihechubu-pipeline` — project-private, never published (D1 decision
-  2026-08-12). If it is ever added to the publish set, review content first.
+- One project-private topic is excluded from publishing (its identifier
+  lives only in `scripts/publish_from_hermes.py`; do not name it in docs or
+  commit its content). If it is ever added to the publish set, review its
+  content first.
 - `ue-project-context` keeps `.agents/` mentions — it is the subject matter.
 
 ### 2. Gate checks (must all pass)
