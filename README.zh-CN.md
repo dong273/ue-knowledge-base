@@ -26,6 +26,10 @@ ue-kb query "GAS ability cooldown" --envelope --engine-version 5.8 \
   --json                                          # 覆盖状态 + 逐条引擎版本验证结论
 UE_KB_MODEL=~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/<rev> \
   ue-kb query "GAS cooldown"   # 指定本地模型目录，不访问 Hub
+
+ue-kb skill verify --json       # 三态自检：安装 / MCP 握手 / 真实查询
+ue-kb skill config --client codex --write   # 把 MCP 服务合并进 .codex/config.toml
+ue-kb skill install --target claude-code    # 把 SKILL.md 装入 .claude/skills/
 ```
 
 ## 查询实例与证据

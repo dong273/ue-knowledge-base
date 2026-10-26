@@ -48,6 +48,8 @@ ue_knowledge = [
     "knowledge/.ue-kb-provenance.json",
     "glossary.json",
     "zh_dict.json",
+    "skill_template/SKILL.md",
+    "skill_template/manifest.json",
 ]
 
 [tool.setuptools.packages.find]

@@ -118,6 +118,40 @@ domain reference always ranks first, even when migration text shares the
 same vocabulary. Queries that name a version or say migration/升级/迁移 keep
 fusion order so the 5.8 content wins when it is actually the subject.
 
+## One-command setup (bundled skill)
+
+The package ships a standalone agent skill (`ue_knowledge/skill_template/`)
+so a new user does not have to assemble MCP config and instructions by hand.
+It does not assume the package is installed: the skill text lists the Python
+version, the one-time model download and the index build as prerequisites.
+
+```bash
+ue-kb skill show --json                 # the bundled SKILL.md + manifest
+ue-kb skill install --target codex      # .agents/skills/ue-knowledge-base/
+ue-kb skill install --target claude-code  # .claude/skills/ue-knowledge-base/
+ue-kb skill install --target generic --dir <path>
+ue-kb skill config --client codex --write        # merge into .codex/config.toml
+ue-kb skill config --client claude-code --write  # merge into .mcp.json
+ue-kb skill config --client cursor --write       # merge into .cursor/mcp.json
+```
+
+`skill config` is merge-safe: other MCP entries and unrelated keys are
+preserved, a differing `ue_kb` entry is reported as a conflict and is only
+replaced with `--force`, and without `--write` it only prints what would
+change.
+
+`skill verify` reports the three states separately, because they fail for
+different reasons:
+
+1. `install` — package importable, bundled skill readable, Python in range.
+2. `mcp` — initialize / tools-list / `ue_kb_info` over the stdio server.
+3. `agent_call` — one real `ue-kb query --json` through the CLI path an
+   agent uses, asserting `source` / `heading` / `raw_score`.
+
+`agent_call` proves the wiring; whether the client *chooses* the tool still
+depends on the client honouring the skill instructions, and a
+`ue-kb skill verify` run says so in `notes` instead of over-claiming.
+
 ## MCP server (recommended for agent loops)
 
 Each `ue-kb query` spawns a process and loads the ~100MB embedding model

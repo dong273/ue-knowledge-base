@@ -22,6 +22,13 @@ from .index_store import (
     read_manifest,
 )
 from .query import format_results, query, query_envelope
+from .skill_install import (
+    client_config,
+    install_skill,
+    load_manifest,
+    read_skill,
+    verify as verify_skill,
+)
 
 HF_MIRROR = "https://hf-mirror.com"
 
@@ -436,6 +443,109 @@ def cmd_download_model(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_skill(args: argparse.Namespace) -> int:
+    """Install the agent skill, register MCP clients, and verify the setup."""
+    action = args.skill_command
+    try:
+        if action == "show":
+            manifest = load_manifest()
+            payload = {"skill": read_skill(), "manifest": manifest}
+            if args.output:
+                Path(args.output).write_text(payload["skill"], encoding="utf-8", newline="\n")
+                payload["output"] = str(Path(args.output))
+            _emit(
+                payload if args.json else payload["skill"],
+                args.json,
+            )
+            return 0
+        if action == "export":
+            destination = Path(args.output)
+            destination.mkdir(parents=True, exist_ok=True)
+            result = install_skill(
+                "generic", directory=str(destination), force=args.force
+            )
+            _emit(
+                result if args.json
+                else f"[{'✓' if result['status'] != 'refused' else '!'}] {result['status']}: {result['path']}",
+                args.json,
+            )
+            return 0 if result["status"] != "refused" else 1
+        if action == "install":
+            result = install_skill(
+                args.target,
+                scope=args.scope,
+                root=Path(args.root) if args.root else None,
+                directory=args.dir,
+                force=args.force,
+            )
+            _emit(
+                result if args.json
+                else f"[{'✓' if result['status'] != 'refused' else '!'}] {result['status']}: {result['path']}",
+                args.json,
+            )
+            return 0 if result["status"] != "refused" else 1
+        if action == "config":
+            from .skill_install import write_client_config
+
+            result = write_client_config(
+                args.client,
+                scope=args.scope,
+                root=Path(args.root) if args.root else None,
+                command=args.command,
+                wire=args.write,
+                force=args.force,
+            )
+            if args.json:
+                _emit(result, True)
+            else:
+                lines = [
+                    f"client: {result['client']} ({result['scope']})",
+                    f"path: {result['path']}",
+                    f"status: {result['status']}",
+                    "",
+                    result["snippet"],
+                ]
+                _emit("\n".join(lines), False)
+            return 0 if result["status"] not in {"conflict", "error"} else 1
+        if action == "verify":
+            result = verify_skill(
+                db=Path(args.db) if args.db else None,
+                model=args.model,
+                run_mcp=not args.skip_mcp,
+                run_agent_call=not args.skip_agent_call,
+                query=args.query,
+                timeout=args.timeout,
+            )
+            if args.json:
+                _emit(result, True)
+            else:
+                install = result["install"]
+                mcp = result["mcp"]
+                call = result["agent_call"]
+                lines = [
+                    f"install   : {'ok' if install['ok'] else 'FAIL'} "
+                    f"(python {install['python']}, package {install['package']})",
+                    f"mcp       : {_state_word(mcp)}",
+                    f"agent_call: {_state_word(call)}",
+                    f"overall   : {'PASS' if result['ok'] else 'FAIL'}",
+                ]
+                if call.get("source"):
+                    lines.append(f"probe     : {call['source']} › {call['heading']}")
+                _emit("\n".join(lines), False)
+            return 0 if result["ok"] else 1
+    except Exception as exc:
+        return _fail(exc, getattr(args, "json", False))
+    return 2
+
+
+def _state_word(state: dict) -> str:
+    if state.get("skipped"):
+        return "skipped"
+    if state.get("ok"):
+        return "ok"
+    return f"FAIL ({state.get('error', 'unknown error')})"
+
+
 def _cmd_serve(args: argparse.Namespace) -> int:
     from .server import serve_loop
 
@@ -567,6 +677,62 @@ def main(argv: list[str] | None = None) -> int:
     download.add_argument("--model", default=None, help=_MODEL_HELP)
     download.add_argument("--json", action="store_true")
     download.set_defaults(func=cmd_download_model)
+
+    skill = subcommands.add_parser(
+        "skill",
+        help="install the agent skill, register MCP clients, and verify the setup",
+    )
+    skill_sub = skill.add_subparsers(dest="skill_command", required=True)
+
+    skill_show = skill_sub.add_parser("show", help="print the bundled SKILL.md")
+    skill_show.add_argument("--output", help="also write the markdown to this file")
+    skill_show.add_argument("--json", action="store_true")
+    skill_show.set_defaults(func=cmd_skill)
+
+    skill_export = skill_sub.add_parser(
+        "export", help="write SKILL.md + manifest.json into a directory"
+    )
+    skill_export.add_argument("--output", required=True, help="destination directory")
+    skill_export.add_argument("--force", action="store_true")
+    skill_export.add_argument("--json", action="store_true")
+    skill_export.set_defaults(func=cmd_skill)
+
+    skill_install = skill_sub.add_parser(
+        "install", help="install the skill into an agent skill directory"
+    )
+    skill_install.add_argument("--target", choices=("claude-code", "codex", "generic"), required=True)
+    skill_install.add_argument("--scope", choices=("project", "user"), default="project")
+    skill_install.add_argument("--root", help="project root (default: current directory)")
+    skill_install.add_argument("--dir", help="explicit destination directory (generic target)")
+    skill_install.add_argument("--force", action="store_true")
+    skill_install.add_argument("--json", action="store_true")
+    skill_install.set_defaults(func=cmd_skill)
+
+    skill_config = skill_sub.add_parser(
+        "config", help="show or merge the ue_kb MCP server into a client config"
+    )
+    skill_config.add_argument("--client", choices=("claude-code", "codex", "cursor"), required=True)
+    skill_config.add_argument("--scope", choices=("project", "user"), default="project")
+    skill_config.add_argument("--root", help="project root (default: current directory)")
+    skill_config.add_argument("--command", default="ue-kb", help="MCP server command (default: ue-kb)")
+    skill_config.add_argument(
+        "--write", action="store_true", help="actually write; without it the change is only reported"
+    )
+    skill_config.add_argument("--force", action="store_true", help="replace a differing ue_kb entry")
+    skill_config.add_argument("--json", action="store_true")
+    skill_config.set_defaults(func=cmd_skill)
+
+    skill_verify = skill_sub.add_parser(
+        "verify", help="check install, MCP handshake and one real agent-path query"
+    )
+    skill_verify.add_argument("--db", help="index root (default: user data dir)")
+    skill_verify.add_argument("--model", default=None, help=_MODEL_HELP)
+    skill_verify.add_argument("--query", default="Actor component lifecycle BeginPlay order")
+    skill_verify.add_argument("--skip-mcp", action="store_true")
+    skill_verify.add_argument("--skip-agent-call", action="store_true")
+    skill_verify.add_argument("--timeout", type=int, default=180)
+    skill_verify.add_argument("--json", action="store_true")
+    skill_verify.set_defaults(func=cmd_skill)
 
     args = parser.parse_args(argv)
     return args.func(args)

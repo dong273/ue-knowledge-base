@@ -26,6 +26,10 @@ ue-kb query "GAS ability cooldown" --envelope --engine-version 5.8 \
   --json                                          # coverage + per-hit engine-version verdicts
 UE_KB_MODEL=~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/<rev> \
   ue-kb query "GAS cooldown"   # local model, no Hub lookups
+
+ue-kb skill verify --json       # 3-state self check: install / MCP handshake / real query
+ue-kb skill config --client codex --write   # merge the MCP server into .codex/config.toml
+ue-kb skill install --target claude-code    # drop SKILL.md into .claude/skills/
 ```
 
 ## Query examples with evidence

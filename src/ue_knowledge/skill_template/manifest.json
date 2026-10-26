@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "name": "ue-knowledge-base",
+  "skill_version": "1.0.0",
+  "package": "ue-knowledge-base",
+  "requires": {
+    "python": ">=3.10,<3.13",
+    "package": "ue-knowledge-base >= 0.7.0",
+    "model": "BAAI/bge-small-en-v1.5 (~100 MB, one-time download)",
+    "index": "built once with `ue-kb build`; fully offline afterwards"
+  },
+  "tools": [
+    "ue_kb_query",
+    "ue_kb_federated_query",
+    "ue_kb_info",
+    "ue_kb_topics",
+    "ue_kb_glossary"
+  ],
+  "checks": {
+    "install": "package import + bundled skill readable + Python version in range",
+    "mcp": "initialize / tools-list / ue_kb_info over stdio",
+    "agent_call": "one real `ue-kb query --json` through the agent CLI path"
+  },
+  "install_targets": {
+    "claude-code": {"project": ".claude/skills/ue-knowledge-base", "user": ".claude/skills/ue-knowledge-base"},
+    "codex": {"project": ".agents/skills/ue-knowledge-base", "user": ".agents/skills/ue-knowledge-base"},
+    "generic": {"project": null, "user": null}
+  },
+  "mcp_clients": {
+    "claude-code": {"project": ".mcp.json", "user": ".claude.json", "format": "json"},
+    "codex": {"project": ".codex/config.toml", "user": ".codex/config.toml", "format": "toml"},
+    "cursor": {"project": ".cursor/mcp.json", "user": ".cursor/mcp.json", "format": "json"}
+  }
+}
