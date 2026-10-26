@@ -66,28 +66,29 @@ Public and private project corpora are built and stored separately; a project in
 
 | Problem | Status quo | This project |
 |---|---|---|
-| **UE knowledge is scattered** | Answers live in forums, blogs, videos and English docs; one question = a dozen sources | 31 topics, **99 structured original documents**, one search away |
-| **LLMs hallucinate UE APIs** | Generic models blur the UE 5.4 vs 5.7 differences and hand you "looks right" code | Documents are distilled from **real project work**; each section and code artifact is labeled, and high-risk UE 5.7 API/runtime claims link to source, compile, or Automation evidence |
+| **UE knowledge is scattered** | Answers live in forums, blogs, videos and English docs; one question = a dozen sources | 32 topics, **105 structured original documents**, one search away |
+| **LLMs hallucinate UE APIs** | Generic models blur the UE 5.7 vs 5.8 differences and hand you "looks right" code | Documents are distilled from **real project work**; each section and code artifact is labeled, and high-risk UE 5.7 API/runtime claims link to source, compile, or Automation evidence |
 | **Cloud RAG costs money & leaks code** | Every query ships your game code to an API and bills you per token | **100% local, zero API cost** — code never leaves your machine |
 | **Docs lose fidelity in translation** | Translated or re-summarized docs blur UE terminology and drift from actual engine behavior | **Original English corpus** — written in the engine's own language, nothing lost in translation; bilingual topics keep Chinese queries working |
 
 Covers: Gameplay Ability System, character movement, animation, AI navigation,
 networking/replication, UMG/Slate, Niagara, Mass Entity, State Trees, PCG,
-materials/rendering, module build system, editor tools, and more
-(full 31-topic list ships inside the package — see `ue_knowledge/knowledge/`).
+materials/rendering, module build system, editor tools, engine 5.8 migration
+(verified against Epic's 5.8 release notes), and more
+(full 32-topic list ships inside the package — see `ue_knowledge/knowledge/`).
 
 ## Highlights
 
-- 99 original documents (97 English, 2 bilingual; Chinese query support spans
-  all 31 topics via the glossary), split into Markdown-aware chunks
+- 105 original documents (103 English, 2 bilingual; Chinese query support spans
+  all 32 topics via the glossary), split into Markdown-aware chunks
   of at most 384 embedding tokens; the release verifier generates and checks
   the exact chunk count instead of keeping a stale number in this README
 - Chinese terminology expansion + spoken-Chinese phrase dictionary
   (`zh_dict.json`, every concept grounded in the corpus vocabulary) +
-  vector/BM25 RRF fusion. The held-out gate (62 queries, 2 per topic)
-  reached **100% Chinese / 100% English Recall@3** on the release machine;
+  vector/BM25 RRF fusion. The held-out gate (64 queries, 2 per topic)
+  reached **100% Chinese / 100% English Recall@3** on the current corpus;
   an independent set of **31 natural spoken-Chinese queries** (no
-  glossary-alias wording) scores **96.8% Recall@3** against the 25.8%
+  glossary-alias wording) scores **93.5% Recall@3** against the 25.8%
   vector-only baseline. The same harness reports the tuning split so
   alias-shaped queries cannot inflate the numbers (see
   `scripts/evaluate_retrieval.py`)
@@ -172,7 +173,7 @@ on every command. Integration examples in
 Release and candidate-package gates are documented in
 [docs/releasing.md](docs/releasing.md); v0.7.0 has passed the strict
 90-document audit and UE 5.7 evidence manifest gate and is published on PyPI.
-The 2026-10 corpus refresh (99 documents) passes the same contracts on main
+The 2026-10 corpus refresh (99 documents) plus the UE 5.8 migration topic (6 documents, 105 total) pass the same contracts on main
 and ships in the next release.
 
 ## Extending the corpus
@@ -221,7 +222,7 @@ locally and **not redistributed**, out of respect for Epic's copyright).
   state, silent failure diagnosis, PIE visual capture channels, log-tail
   evidence caliber, minimized editor throttling, Blueprint graph authoring
   pitfalls, runtime collision refresh, same-frame input taps, timing-sensitive
-  evidence); corpus now 99 documents with CI corpus contracts aligned (newer
+  evidence); corpus now 99 documents (105 after the 5.8 migration topic) with CI corpus contracts aligned (newer
   behavioral sections carry pending evidence status in the claim ledger until
   harness coverage lands)
 - **next candidates** — agent write-back protocol (verified material routes

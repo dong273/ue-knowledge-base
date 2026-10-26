@@ -6,7 +6,7 @@ from pathlib import Path
 from ue_knowledge.chunking import collect_markdown
 
 
-def test_golden_queries_cover_31_topics_and_124_unique_queries():
+def test_golden_queries_cover_32_topics_and_128_unique_queries():
     path = Path(__file__).parent / "data" / "golden_queries.json"
     topics = json.loads(path.read_text(encoding="utf-8"))
     queries = [
@@ -15,9 +15,9 @@ def test_golden_queries_cover_31_topics_and_124_unique_queries():
         for query in topic["queries"]
     ]
 
-    assert len(topics) == 31
-    assert len(queries) == 124
-    assert len({query["text"] for query in queries}) == 124
+    assert len(topics) == 32
+    assert len(queries) == 128
+    assert len({query["text"] for query in queries}) == 128
     for topic in topics:
         assert {
             (query["language"], query["split"])
@@ -33,7 +33,7 @@ def test_passage_expected_covers_heldout_queries_with_specific_sections():
     (no "前言" fallbacks) inside the query's own topic."""
     path = Path(__file__).parent / "data" / "passage_expected.json"
     entries = json.loads(path.read_text(encoding="utf-8"))
-    assert len(entries) == 62
+    assert len(entries) == 64
 
     golden = Path(__file__).parent / "data" / "golden_queries.json"
     topics = json.loads(golden.read_text(encoding="utf-8"))

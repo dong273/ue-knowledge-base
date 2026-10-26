@@ -49,6 +49,11 @@
     {"language":"en","split":"tune","text":"detail customization property editor"},
     {"language":"zh","split":"heldout","text":"编辑器工具批量处理资产"},
     {"language":"zh","split":"tune","text":"细节面板属性定制"}]},
+  {"topic":"ue-engine-5-8-migration","queries":[
+    {"language":"en","split":"tune","text":"UE 5.8 WASAPI audio backend default change"},
+    {"language":"en","split":"heldout","text":"5.8 Zenserver RemoteNetworkService config rename cooked output store"},
+    {"language":"zh","split":"tune","text":"5.8 升级要检查哪些地方"},
+    {"language":"zh","split":"heldout","text":"5.8 PCG 手动覆盖生成结果怎么做"}]},
   {"topic":"ue-game-features","queries":[
     {"language":"en","split":"heldout","text":"Game Feature plugin activation"},
     {"language":"en","split":"tune","text":"Lyra experience modular gameplay"},

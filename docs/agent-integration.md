@@ -102,6 +102,19 @@ ue-kb query "GAS ability cooldown" --envelope --engine-version 5.8 --json
 - The MCP tool accepts the same argument: `ue_kb_query(query, envelope=true,
   engine_version="5.8")`.
 
+What the corpus is verified for (2026-10 state): the 31 domain topics are
+verified on **5.7.4** (engine source, plus compile/runtime evidence where
+marked); `ue-engine-5-8-migration` is verified against Epic's official 5.8
+release notes (`epic_docs`, concept/workflow claims only — no compile or
+runtime testing). A 5.8 project therefore gets real 5.8 answers for
+migration questions and honest `unverified_for_requested` flags on domain
+knowledge, which is the intended trade-off: no silent re-tagging.
+
+The migration topic is *advisory*: for version-agnostic questions the
+domain reference always ranks first, even when migration text shares the
+same vocabulary. Queries that name a version or say migration/升级/迁移 keep
+fusion order so the 5.8 content wins when it is actually the subject.
+
 ## MCP server (recommended for agent loops)
 
 Each `ue-kb query` spawns a process and loads the ~100MB embedding model

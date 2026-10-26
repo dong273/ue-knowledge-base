@@ -98,6 +98,20 @@ def _attach_lexical_evidence(hit: dict[str, Any], query_terms: set[str]) -> None
 
 
 _EXPLICIT_IDENTIFIER = re.compile(r"\b[A-Z][A-Za-z0-9_]*[A-Z][A-Za-z0-9_]*\b")
+# A query mentioning a version or migration intent is asking for advisory
+# content; only version-agnostic questions demote it.
+_ADVISORY_INTENT_RE = re.compile(
+    r"\b(?:ue\s*)?5\.\d+\b|\bengine\s+5\.\d+|迁移|升级|\bmigration\b|\bupgrade\b",
+    re.IGNORECASE,
+)
+# Topics whose content is version-advisory: useful answers, but they should
+# not displace the domain reference for a version-agnostic question.
+_ADVISORY_TOPIC_PREFIXES = ("ue-engine-",)
+
+
+def _topic_of(hit: dict[str, Any]) -> str:
+    source = str(hit.get("source", "")).replace("\\", "/")
+    return source.split("/", 1)[0]
 
 
 def _rerank_exact_identifiers(
@@ -221,6 +235,15 @@ def query(
             }
             _attach_lexical_evidence(by_id[identifier], query_terms)
     fused = _rerank_exact_identifiers(fused, by_id, query_text)
+    # Advisory (version-migration) content must not outrank the domain
+    # reference for a version-agnostic question: "MetaSound attenuation" is
+    # about audio, not about migrating to 5.8. A query that names a version
+    # or says migration/升级 keeps fusion order; the sort is stable.
+    if not _ADVISORY_INTENT_RE.search(query_text):
+        fused = sorted(
+            fused,
+            key=lambda item: _topic_of(by_id.get(item[0], {})).startswith(_ADVISORY_TOPIC_PREFIXES),
+        )
     if demote_frontmatter:
         # Presentation-level only: fusion scores stay untouched, but content
         # chunks are listed before topic-summary (frontmatter) chunks. The

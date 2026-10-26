@@ -881,6 +881,153 @@
       ],
       "verified_at": "2026-08-24"
     },
+    "ue-engine-5-8-migration/SKILL.md": {
+      "knowledge_id": "uekb.6c8bc8b3fca2d9a44203bbfd",
+      "scope": "public",
+      "content_sha256": "99ac9e7d32e324f21822ec008021dfea2ccfc3078cd3994c004f195471656e24",
+      "engine_versions": [
+        "5.8"
+      ],
+      "verification": [
+        "epic_docs"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "EpicReleaseNotes.5.8.Overview"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "verified",
+      "human_evidence": "not_applicable"
+    },
+    "ue-engine-5-8-migration/references/audio-backend-and-metasound-5-8.md": {
+      "knowledge_id": "uekb.531065fd5e37c9a2cedbe8cf",
+      "scope": "public",
+      "content_sha256": "1c4c963e913689d4b34cf7180cdffce11539ccadccbc6b85518278e444702cd2",
+      "engine_versions": [
+        "5.8"
+      ],
+      "verification": [
+        "epic_docs"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "EpicReleaseNotes.5.8.Audio"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "verified",
+      "human_evidence": "not_applicable"
+    },
+    "ue-engine-5-8-migration/references/editor-mcp-and-cooking-5-8.md": {
+      "knowledge_id": "uekb.7ac26521504de309b9e087ad",
+      "scope": "public",
+      "content_sha256": "6b83241195ea409a7d57653890710f5beae05f2fd6d9bb07b0ceba042e8c5f7e",
+      "engine_versions": [
+        "5.8"
+      ],
+      "verification": [
+        "epic_docs"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "EpicReleaseNotes.5.8.Editor",
+        "EpicReleaseNotes.5.8.DeveloperIteration"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "verified",
+      "human_evidence": "not_applicable"
+    },
+    "ue-engine-5-8-migration/references/framework-mass-statemtree-5-8.md": {
+      "knowledge_id": "uekb.7837da4a3b96da6060ed818f",
+      "scope": "public",
+      "content_sha256": "8988a0ba151d28a7dd9091671c7904679bf40fe09cd38bc2c0eea1789525c120",
+      "engine_versions": [
+        "5.8"
+      ],
+      "verification": [
+        "epic_docs"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "EpicReleaseNotes.5.8.Framework"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "verified",
+      "human_evidence": "not_applicable"
+    },
+    "ue-engine-5-8-migration/references/pcg-and-worldbuilding-5-8.md": {
+      "knowledge_id": "uekb.817b33b379f20e2155376f33",
+      "scope": "public",
+      "content_sha256": "2f8346402e7fd2d7eae77ded93ecf31114e425eed674915fbb400919b3b38ccc",
+      "engine_versions": [
+        "5.8"
+      ],
+      "verification": [
+        "epic_docs"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "EpicReleaseNotes.5.8.PCG",
+        "EpicReleaseNotes.5.8.Worldbuilding"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "verified",
+      "human_evidence": "not_applicable"
+    },
+    "ue-engine-5-8-migration/references/sequencer-and-rendering-5-8.md": {
+      "knowledge_id": "uekb.9a4b71272366791284656c27",
+      "scope": "public",
+      "content_sha256": "2d0991fe2c17b0b17e4ab211e3d10343b10de28bd9fab959bc7b5cfb19d35509",
+      "engine_versions": [
+        "5.8"
+      ],
+      "verification": [
+        "epic_docs"
+      ],
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "verified_at": "2026-10-26",
+      "evidence_refs": [
+        "EpicReleaseNotes.5.8.CharacterAndAnimation",
+        "EpicReleaseNotes.5.8.Rendering"
+      ],
+      "source_ids": [],
+      "validation_ids": [],
+      "expires_at": null,
+      "audit_status": "verified",
+      "human_evidence": "not_applicable"
+    },
     "ue-game-features/SKILL.md": {
       "audit_status": "verified",
       "claim_types": [

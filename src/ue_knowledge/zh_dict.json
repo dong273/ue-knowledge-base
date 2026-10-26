@@ -102,5 +102,7 @@
   "世界分区数据层": ["World Partition", "UWorldPartitionSubsystem"],
   "混合检索": ["retrieval", "query", "score"],
   "检索": ["retrieval", "query"],
-  "分数": ["score"]
+  "分数": ["score"],
+  "手动覆盖": ["manual", "override"],
+  "手动编辑": ["manual", "editing"]
 }

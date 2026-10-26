@@ -3,7 +3,7 @@
   "datasets": [
     {
       "dataset": "coverage_queries.json",
-      "queries": 50,
+      "queries": 55,
       "failures": 0,
       "categories": [
         "chapter",
@@ -33,7 +33,7 @@
       "unsupported_false_positive_rate": 0.0
     }
   ],
-  "queries": 99,
+  "queries": 104,
   "failures": 0,
   "pass": true,
   "results": [
@@ -387,7 +387,7 @@
       "expected_scope": "public",
       "expected_coverage": "supported",
       "observed_coverage": "supported",
-      "top_source": "ue-mass-entity/SKILL.md"
+      "top_source": "ue-engine-5-8-migration/references/framework-mass-statemtree-5-8.md"
     },
     {
       "category": "natural_zh",
@@ -493,6 +493,51 @@
       "expected_coverage": "none",
       "observed_coverage": "none",
       "top_source": null
+    },
+    {
+      "category": "chapter",
+      "query": "UE 5.8 WASAPI 替换 XAudio2 怎么回退",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-engine-5-8-migration",
+      "observed_coverage": "supported",
+      "top_source": "ue-engine-5-8-migration/references/audio-backend-and-metasound-5-8.md"
+    },
+    {
+      "category": "chapter",
+      "query": "UE 5.8 Mass MassCore 变化 迁移",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-engine-5-8-migration",
+      "observed_coverage": "supported",
+      "top_source": "ue-engine-5-8-migration/references/framework-mass-statemtree-5-8.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "5.8 PCG 手动编辑 Data Overrides",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-engine-5-8-migration",
+      "observed_coverage": "supported",
+      "top_source": "ue-engine-5-8-migration/references/pcg-and-worldbuilding-5-8.md"
+    },
+    {
+      "category": "confusable",
+      "query": "UE 5.8 Zenserver 配置改名 RemoteNetworkService",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-engine-5-8-migration",
+      "observed_coverage": "supported",
+      "top_source": "ue-engine-5-8-migration/references/editor-mcp-and-cooking-5-8.md"
+    },
+    {
+      "category": "natural_zh",
+      "query": "5.8 MegaLights 什么时候用",
+      "expected_scope": "public",
+      "expected_coverage": "supported",
+      "expected_source_contains": "ue-engine-5-8-migration",
+      "observed_coverage": "supported",
+      "top_source": "ue-engine-5-8-migration/references/sequencer-and-rendering-5-8.md"
     },
     {
       "category": "chapter",
@@ -914,9 +959,9 @@
   ],
   "run": {
     "date": "2026-10-26",
-    "index_generation": "gen-20261026T001043400902Z-c743e2aa",
-    "corpus": "99 documents / 703 chunks (repo main, built from source)",
+    "index_generation": "gen-20261026T005708468366Z-10b453c2",
+    "corpus": "105 documents / 742 chunks (includes ue-engine-5-8-migration, epic_docs-verified)",
     "model": "BAAI/bge-small-en-v1.5",
-    "command": "python scripts/evaluate_coverage.py --db <dev-index> (default: tune + heldout datasets)"
+    "command": "python scripts/evaluate_coverage.py --db <dev-index> (tune + heldout datasets)"
   }
 }

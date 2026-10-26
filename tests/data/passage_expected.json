@@ -618,5 +618,25 @@
         "heading": "UE World and Level Streaming / World Partition"
       }
     ]
+  },
+  {
+    "query": "5.8 Zenserver RemoteNetworkService config rename cooked output store",
+    "topic": "ue-engine-5-8-migration",
+    "expected": [
+      {
+        "source": "ue-engine-5-8-migration/references/editor-mcp-and-cooking-5-8.md",
+        "heading": "Editor MCP, Sandboxes and cooking changes in UE 5.8 / Zenserver is the default cooked output store — config rename"
+      }
+    ]
+  },
+  {
+    "query": "5.8 PCG 手动覆盖生成结果怎么做",
+    "topic": "ue-engine-5-8-migration",
+    "expected": [
+      {
+        "source": "ue-engine-5-8-migration/references/pcg-and-worldbuilding-5-8.md",
+        "heading": "PCG and world building changes in UE 5.8 / Non-destructive manual editing with Data Overrides"
+      }
+    ]
   }
 ]

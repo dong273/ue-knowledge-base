@@ -116,7 +116,7 @@ jobs:
           path: mcp-timing-report.json
       - name: Corpus shipped intact (chunk count sanity)
         run: |
-          fresh/bin/ue-kb info --db .smoke-index --json | python -c "import json,sys; d=json.load(sys.stdin); assert d['manifest']['corpus']['documents'] == 99, d; assert d['documents'] == d['manifest']['corpus']['chunks'], d; print('corpus ok:', d['manifest']['corpus'])"
+          fresh/bin/ue-kb info --db .smoke-index --json | python -c "import json,sys; d=json.load(sys.stdin); assert d['manifest']['corpus']['documents'] == 105, d; assert d['documents'] == d['manifest']['corpus']['chunks'], d; print('corpus ok:', d['manifest']['corpus'])"
 
   privacy:
     # The corpus ships inside the published wheel: personal paths, private

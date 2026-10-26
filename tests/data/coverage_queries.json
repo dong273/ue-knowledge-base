@@ -355,5 +355,40 @@
     "query": "关卡设计师薪资水平怎么样",
     "expected_scope": "public",
     "expected_coverage": "none"
+  },
+  {
+    "category": "chapter",
+    "query": "UE 5.8 WASAPI 替换 XAudio2 怎么回退",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-engine-5-8-migration"
+  },
+  {
+    "category": "chapter",
+    "query": "UE 5.8 Mass MassCore 变化 迁移",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-engine-5-8-migration"
+  },
+  {
+    "category": "natural_zh",
+    "query": "5.8 PCG 手动编辑 Data Overrides",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-engine-5-8-migration"
+  },
+  {
+    "category": "confusable",
+    "query": "UE 5.8 Zenserver 配置改名 RemoteNetworkService",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-engine-5-8-migration"
+  },
+  {
+    "category": "natural_zh",
+    "query": "5.8 MegaLights 什么时候用",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-engine-5-8-migration"
   }
 ]
