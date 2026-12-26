@@ -136,5 +136,6 @@
   "切线": ["tangent", "normal"],
   "遮挡": ["occluding", "occlusion"],
   "视锥": ["sight cone", "procedural mesh"],
-  "预加载": ["pre load screen", "pre loading screen"]
+  "预加载": ["pre load screen", "pre loading screen"],
+  "路线": ["route", "waypoint"]
 }
