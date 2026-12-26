@@ -70,7 +70,7 @@ Public and private project corpora are built and stored separately; a project in
 
 | Problem | Status quo | This project |
 |---|---|---|
-| **UE knowledge is scattered** | Answers live in forums, blogs, videos and English docs; one question = a dozen sources | 33 topics, **119 structured original documents**, one search away |
+| **UE knowledge is scattered** | Answers live in forums, blogs, videos and English docs; one question = a dozen sources | 33 topics, **130 structured original documents**, one search away |
 | **LLMs hallucinate UE APIs** | Generic models blur the UE 5.7 vs 5.8 differences and hand you "looks right" code | Documents are distilled from **real project work**; each section and code artifact is labeled, and high-risk UE 5.7 API/runtime claims link to source, compile, or Automation evidence |
 | **Cloud RAG costs money & leaks code** | Every query ships your game code to an API and bills you per token | **100% local, zero API cost** — code never leaves your machine |
 | **Docs lose fidelity in translation** | Translated or re-summarized docs blur UE terminology and drift from actual engine behavior | **Original English corpus** — written in the engine's own language, nothing lost in translation; bilingual topics keep Chinese queries working |
@@ -83,7 +83,7 @@ materials/rendering, module build system, editor tools, editor Python automation
 
 ## Highlights
 
-- 119 original documents (117 English, 2 bilingual; Chinese query support spans
+- 130 original documents (128 English, 2 bilingual; Chinese query support spans
   all 33 topics via the glossary), split into Markdown-aware chunks
   of at most 384 embedding tokens; the release verifier generates and checks
   the exact chunk count instead of keeping a stale number in this README
@@ -177,7 +177,7 @@ on every command. Integration examples in
 Release and candidate-package gates are documented in
 [docs/releasing.md](docs/releasing.md); v0.7.0 has passed the strict
 90-document audit and UE 5.7 evidence manifest gate and is published on PyPI.
-The 2026-10 corpus refresh (99 documents) plus the UE 5.8 migration topic (6) and the project-derived automation pages (14, pending review) reach 119 documents and pass the same contracts on main
+The 2026-10 corpus refresh (99 documents) plus the UE 5.8 migration topic (6) and the project-derived automation/UE 5.7.4 reference pages (25, pending review) reach 130 documents and pass the same contracts on main
 and ships in the next release.
 
 ## Extending the corpus

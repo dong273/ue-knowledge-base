@@ -81,6 +81,30 @@
       ],
       "verified_at": "2026-08-24"
     },
+    "ue-actor-component-architecture/references/procedural-sight-cone-and-camera-occlusion.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "6b6c2e89f75e0f17774ef2d8cdb3ae776911a2c8437b7a342397fab869c6c2c9",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:ProceduralSightConeOcclusion"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.01c07aeb253f3109e2be8853",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
+    },
     "ue-ai-navigation/SKILL.md": {
       "audit_status": "verified",
       "claim_types": [
@@ -379,6 +403,30 @@
         "compile_test"
       ],
       "verified_at": "2026-08-24"
+    },
+    "ue-audio-system/references/metasound-single-clock-adaptive-music.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "f90adece4e2fc6725436830e9495ee900a4627006011fd9538ac820dea55fc61",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:MetaSoundAdaptiveMusic"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.590c6741aa88997096ef681a",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
     },
     "ue-character-movement/SKILL.md": {
       "audit_status": "verified",
@@ -1554,6 +1602,30 @@
       ],
       "verified_at": "2026-10-04"
     },
+    "ue-input-system/references/frontend-input-modes-and-wm-input.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "488ad7bce411f09cd97fb7a10594bee801b34a662ef02370d266f59dcd44aede",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:FrontendInputModesRawInput"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.003dae1ea249b6fed4d986b7",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
+    },
     "ue-input-system/references/input-action-reference.md": {
       "audit_status": "verified",
       "claim_types": [
@@ -1812,6 +1884,30 @@
       ],
       "verified_at": "2026-08-24"
     },
+    "ue-materials-rendering/references/scene-lighting-warmth-and-ghost-audit.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "58d4e3211855e8ba24409228f84425ec6bfc53ee7925c2b93898d33fe79540dc",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:LightingWarmthGhostAudit"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.9f362b0bf6a9dba22298e54b",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
+    },
     "ue-materials-rendering/references/virtual-shadow-map-budgets.md": {
       "knowledge_id": "uekb.34bee777cb7cce42ec49c15b",
       "scope": "public",
@@ -1944,6 +2040,30 @@
       "expires_at": null,
       "audit_status": "pending",
       "human_evidence": "not_run"
+    },
+    "ue-module-build-system/references/rider-ubt-and-packaged-nonufs-staging.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "8e1d8c3d36085d2473208b44a6e506d54e28a833f08ce8b89279d480d690c922",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:RiderUBTNonUFSStaging"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.0828e48eb0cf086eaa65816f",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
     },
     "ue-module-build-system/references/windows-non-ascii-project-paths.md": {
       "audit_status": "verified",
@@ -2246,6 +2366,30 @@
         "compile_test"
       ],
       "verified_at": "2026-08-24"
+    },
+    "ue-physics-collision/references/mechanism-interfaces-and-collision-audit.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "b73860fb2fd0b885497838f2f3bac6a5cae80c91d65ca46c89d4fbab486b04fb",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:MechanismInterfacesCollisionAudit"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.5b6c4c81d5a1bd60a8bd8d84",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
     },
     "ue-physics-collision/references/physical-mechanism-patterns.md": {
       "knowledge_id": "uekb.c3027c1ff75f90235be120d1",
@@ -2741,6 +2885,30 @@
       ],
       "verified_at": "2026-08-24"
     },
+    "ue-testing-debugging/references/coplanar-zfighting-prevention-and-scan.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "6795934ddffee8d9ecc674f50f85bf1bcc92dc40d837eddaf0a152f476cae017",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:CoplanarZFightingScan"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.f08d9162b24a52a794be22f1",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
+    },
     "ue-testing-debugging/references/editor-world-vs-pie-runtime-state.md": {
       "audit_status": "pending",
       "claim_types": [
@@ -2826,6 +2994,30 @@
       "validation_ids": [],
       "verification": [],
       "verified_at": "2026-10-04"
+    },
+    "ue-testing-debugging/references/pie-movie-capture-and-cvar-debug-subsystem.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "342b6ace55b1895b71c13ad272416dbb08a16a06784296bd7556bb911a248b74",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:PIEMovieCaptureCVarDebug"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.979cf5580b12193337e3274a",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
     },
     "ue-testing-debugging/references/pie-route-harness.md": {
       "knowledge_id": "uekb.2ffc43d1fd4ef946d0f2858b",
@@ -2915,6 +3107,30 @@
       ],
       "verified_at": "2026-10-04"
     },
+    "ue-testing-debugging/references/static-mesh-normal-tangent-audit.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "a725c4c18f9aefd42dc0477b75b23323d9afafae76f21c3fbf033ae3d00fdc3c",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:StaticMeshNormalAudit"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.dd97e12dc8e5bc307b2db50f",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
+    },
     "ue-testing-debugging/references/timing-sensitive-evidence.md": {
       "audit_status": "verified",
       "claim_types": [
@@ -2988,6 +3204,54 @@
         "compile_test"
       ],
       "verified_at": "2026-08-24"
+    },
+    "ue-ui-umg-slate/references/game-user-settings-and-ui-shell.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "5c55cd6d749e2b6a4ce182bf1ce7ffd2eb6ad50015a214f636bab6983ab2040d",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:GameUserSettingsUIShell"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.b2ec6c4a1fafaff04dde7bbd",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
+    },
+    "ue-ui-umg-slate/references/preload-screen-module.md": {
+      "audit_status": "pending",
+      "claim_types": [
+        "concept",
+        "workflow"
+      ],
+      "content_sha256": "f7a980f9c21ff09b682cac7f7e9c88c29c99e26acd85a52df664f8836425515c",
+      "engine_versions": [
+        "5.7.4"
+      ],
+      "evidence_refs": [
+        "ProjectObservation:PreLoadScreenModule"
+      ],
+      "expires_at": null,
+      "human_evidence": "not_run",
+      "knowledge_id": "uekb.53f1e40f516eb600e285e377",
+      "scope": "public",
+      "source_ids": [],
+      "validation_ids": [],
+      "verification": [
+        "human_required"
+      ],
+      "verified_at": "2026-12-26"
     },
     "ue-ui-umg-slate/references/text-render-cjk-glyphs.md": {
       "knowledge_id": "uekb.92c8d6299af25050b5d634c8",

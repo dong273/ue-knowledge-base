@@ -65,6 +65,20 @@ def test_pure_cjk_with_dict_phrases_is_recognized():
     assert grounding["zh_matches"]
 
 
+def test_pure_cjk_with_glossary_alias_is_recognized():
+    grounding = _ground("蓝图碰撞检测为什么没有触发重叠事件")
+    assert "碰撞检测" in grounding["zh_matches"]
+    assert "重叠事件" in grounding["zh_matches"]
+    coverage = coverage_for_hits(
+        [{"raw_score": 0.0315, "lexical_match": True, "lexical_overlap": 6, "query_term_count": 10}],
+        query_text="蓝图碰撞检测为什么没有触发重叠事件",
+        scope="public",
+        grounding=grounding,
+    )
+    assert coverage["status"] == "supported"
+    assert coverage["reason"] == "lexically_grounded"
+
+
 def test_single_char_cjk_phrases_do_not_count():
     # zh_dict contains single-character phrases; they must not mark a run
     # of unrelated content as recognized.

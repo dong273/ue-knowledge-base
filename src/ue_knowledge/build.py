@@ -29,7 +29,7 @@ from .index_store import (
     utc_now,
 )
 from .metadata import audit_corpus, encode_metadata, load_provenance, metadata_for
-from .retrieval import build_bm25
+from .retrieval import build_bm25, write_chunks_store
 
 Progress = Callable[[str], None]
 
@@ -99,10 +99,20 @@ def _embedding_dimension(model) -> int:
     raise RuntimeError(f"cannot determine embedding dimension for {type(model).__name__}")
 
 
-def _existing_ids(root: Path) -> set[str]:
+def _existing_ids(root: Path, lexical_only: bool = False) -> set[str]:
     try:
         generation = load_current(root)
     except (FileNotFoundError, IndexSchemaMismatch):
+        return set()
+    chunks_file = generation / "chunks.json"
+    if chunks_file.is_file():
+        import json
+
+        return set(json.loads(chunks_file.read_text(encoding="utf-8")))
+    if lexical_only:
+        return set()
+    manifest = read_manifest(generation)
+    if manifest.get("lexical_only"):
         return set()
     import chromadb
 
@@ -144,6 +154,7 @@ def build_index(
     evidence_manifest: str | Path | None = None,
     claim_ledger: str | Path | None = None,
     strict_provenance: bool = False,
+    lexical_only: bool = False,
 ) -> dict:
     """Build a complete generation, validate it, then atomically activate it.
 
@@ -202,11 +213,17 @@ def build_index(
             "use --force to rebuild or --append to sync"
         )
 
-    report(f"Loading model: {selected_model}")
-    model = embedder if embedder is not None else _load_embedder(selected_model, offline)
-    dimension = _embedding_dimension(model)
-    tokenizer = getattr(model, "tokenizer", None)
-    report(f"Embedding dimension: {dimension}")
+    model = None
+    dimension = 0
+    tokenizer = None
+    if lexical_only:
+        report("Building lexical-only index (BM25 + chunks.json, no embedding model)")
+    else:
+        report(f"Loading model: {selected_model}")
+        model = embedder if embedder is not None else _load_embedder(selected_model, offline)
+        dimension = _embedding_dimension(model)
+        tokenizer = getattr(model, "tokenizer", None)
+        report(f"Embedding dimension: {dimension}")
 
     report(f"Reading corpus: {source}")
     documents = collect_markdown(
@@ -231,7 +248,7 @@ def build_index(
             f"corpus has {len(markdown_files)} markdown file(s) but zero chunks"
         )
 
-    old_ids = _existing_ids(root)
+    old_ids = _existing_ids(root, lexical_only=lexical_only)
     new_ids = {document["id"] for document in documents}
     lock = _acquire_build_lock(root)
     swept = sweep_incomplete(root)
@@ -240,42 +257,46 @@ def build_index(
     generation = new_generation(root)
     client = None
     try:
-        import chromadb
+        collection_count = len(documents)
+        if not lexical_only:
+            import chromadb
 
-        client = chromadb.PersistentClient(
-            path=str(generation / "chroma"), settings=config.chroma_settings()
-        )
-        collection = client.create_collection(
-            name=config.COLLECTION_NAME,
-            metadata={
-                "description": "UE Game Development Knowledge Base",
-                "hnsw:space": "cosine",
-                "schema_version": INDEX_SCHEMA_VERSION,
-                "embedding_model": config.model_identity(selected_model),
-                "embedding_dimension": dimension,
-            },
-        )
-
-        texts = [document["text"] for document in documents]
-        identifiers = [document["id"] for document in documents]
-        metadata = [encode_metadata(document["kb_metadata"]) for document in documents]
-        batch_size = 64
-        report(f"Embedding {len(texts)} chunks")
-        for start in range(0, len(texts), batch_size):
-            batch = texts[start : start + batch_size]
-            with config.offline_huggingface(offline):
-                embeddings = model.encode(
-                    batch, show_progress_bar=False, normalize_embeddings=True
-                )
-            collection.add(
-                ids=identifiers[start : start + batch_size],
-                embeddings=embeddings.tolist(),
-                documents=batch,
-                metadatas=metadata[start : start + batch_size],
+            client = chromadb.PersistentClient(
+                path=str(generation / "chroma"), settings=config.chroma_settings()
             )
-            report(f"Embedded {min(start + batch_size, len(texts))}/{len(texts)}")
+            collection = client.create_collection(
+                name=config.COLLECTION_NAME,
+                metadata={
+                    "description": "UE Game Development Knowledge Base",
+                    "hnsw:space": "cosine",
+                    "schema_version": INDEX_SCHEMA_VERSION,
+                    "embedding_model": config.model_identity(selected_model),
+                    "embedding_dimension": dimension,
+                },
+            )
+
+            texts = [document["text"] for document in documents]
+            identifiers = [document["id"] for document in documents]
+            metadata = [encode_metadata(document["kb_metadata"]) for document in documents]
+            batch_size = 64
+            report(f"Embedding {len(texts)} chunks")
+            for start in range(0, len(texts), batch_size):
+                batch = texts[start : start + batch_size]
+                with config.offline_huggingface(offline):
+                    embeddings = model.encode(
+                        batch, show_progress_bar=False, normalize_embeddings=True
+                    )
+                collection.add(
+                    ids=identifiers[start : start + batch_size],
+                    embeddings=embeddings.tolist(),
+                    documents=batch,
+                    metadatas=metadata[start : start + batch_size],
+                )
+                report(f"Embedded {min(start + batch_size, len(texts))}/{len(texts)}")
+            collection_count = collection.count()
 
         build_bm25(documents, generation / "bm25.json")
+        write_chunks_store(documents, generation / "chunks.json")
         sidecars = [
             path for path in (
                 resolved_provenance,
@@ -283,17 +304,28 @@ def build_index(
             ) if path
         ]
         fingerprint, document_count = corpus_fingerprint(source, extra_files=sidecars)
+        embedding_meta = (
+            {
+                "model": "lexical-bm25",
+                "revision": None,
+                "dimension": 0,
+                "normalization": "none",
+            }
+            if lexical_only
+            else {
+                "model": config.model_identity(selected_model),
+                "revision": _model_revision(model),
+                "dimension": dimension,
+                "normalization": "l2",
+            }
+        )
         manifest = {
             "schema_version": INDEX_SCHEMA_VERSION,
             "package_version": __version__,
             "built_at": utc_now(),
             "scope": scope,
-            "embedding": {
-                "model": config.model_identity(selected_model),
-                "revision": _model_revision(model),
-                "dimension": dimension,
-                "normalization": "l2",
-            },
+            "lexical_only": lexical_only,
+            "embedding": embedding_meta,
             "chunker": {
                 "version": CHUNKER_VERSION,
                 "max_tokens": DEFAULT_MAX_TOKENS,
@@ -323,12 +355,14 @@ def build_index(
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        if collection.count() != len(documents):
+        if collection_count != len(documents):
             raise RuntimeError(
-                f"index validation failed: {collection.count()} != {len(documents)}"
+                f"index validation failed: {collection_count} != {len(documents)}"
             )
         if not (generation / "bm25.json").is_file():
             raise RuntimeError("index validation failed: bm25.json missing")
+        if not (generation / "chunks.json").is_file():
+            raise RuntimeError("index validation failed: chunks.json missing")
 
         activate(root, generation)
         cleanup_generations(root, keep=2)

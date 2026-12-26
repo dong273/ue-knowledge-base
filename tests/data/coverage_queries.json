@@ -425,5 +425,40 @@
     "expected_scope": "public",
     "expected_coverage": "supported",
     "expected_source_contains": "ue-module-build-system"
+  },
+  {
+    "category": "natural_zh",
+    "query": "启动加载画面 PreLoadScreen Slate 怎么做",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-ui-umg-slate"
+  },
+  {
+    "category": "natural_zh",
+    "query": "怎么排查场景共面闪烁 z-fighting 和网格法线翻转",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-testing-debugging"
+  },
+  {
+    "category": "natural_zh",
+    "query": "动态背景音乐 BGM 分区交叉淡入淡出 MetaSound",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-audio-system"
+  },
+  {
+    "category": "chapter",
+    "query": "GameUserSettings 全屏分辨率切换和回退确认框",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-ui-umg-slate"
+  },
+  {
+    "category": "chapter",
+    "query": "PIE 运行期用 MovieSceneCapture 录制视口和 CVar 调试标签",
+    "expected_scope": "public",
+    "expected_coverage": "supported",
+    "expected_source_contains": "ue-testing-debugging"
   }
 ]

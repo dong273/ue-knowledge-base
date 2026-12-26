@@ -11,7 +11,16 @@ from . import config
 from .build import _embedding_dimension, _model_revision
 from .index_store import IndexSchemaMismatch, load_current, read_manifest
 from .metadata import decode_metadata
-from .retrieval import bm25_search, corpus_vocabulary, expand_query, ground_query_terms, rrf, terms
+from .retrieval import (
+    bm25_search,
+    bm25_terms,
+    corpus_vocabulary,
+    expand_query,
+    ground_query_terms,
+    load_chunks_store,
+    rrf,
+    terms,
+)
 
 
 @lru_cache(maxsize=2)
@@ -87,9 +96,15 @@ def _query_terms(text: str) -> set[str]:
     return {term for term in terms(text) if len(term) > 1}
 
 
-def _attach_lexical_evidence(hit: dict[str, Any], query_terms: set[str]) -> None:
+def _attach_lexical_evidence(
+    hit: dict[str, Any],
+    query_terms: set[str],
+    *,
+    use_bm25_terms: bool = False,
+) -> None:
+    tokenize = bm25_terms if use_bm25_terms else terms
     document_terms = set(
-        terms(" ".join(str(hit.get(key, "")) for key in ("source", "heading", "text")))
+        tokenize(" ".join(str(hit.get(key, "")) for key in ("source", "heading", "text")))
     )
     matched = sorted(query_terms & document_terms)
     hit["lexical_terms"] = matched
@@ -152,6 +167,100 @@ def _rerank_exact_identifiers(
     return sorted(reranked, key=lambda item: (-item[1], item[0]))
 
 
+def _query_lexical(
+    query_text: str,
+    *,
+    top_k: int,
+    root: Path,
+    generation: Path,
+    manifest: dict,
+    demote_frontmatter: bool,
+    include_metadata: bool,
+    engine_version: str | None,
+) -> list[dict]:
+    chunks_path = generation / "chunks.json"
+    if not chunks_path.is_file():
+        raise FileNotFoundError(
+            f"lexical chunk store missing: {chunks_path} (rebuild with: ue-kb build --force)"
+        )
+    scope = manifest.get("scope", "public")
+    chunks = load_chunks_store(chunks_path)
+    expanded = expand_query(query_text)
+    search_text = f"{query_text} {expanded}" if scope == "project" else expanded
+    lexical = bm25_search(generation / "bm25.json", search_text, limit=30)
+    if not lexical:
+        return []
+
+    use_bm25_overlap = scope == "project"
+    query_terms = (
+        {term for term in bm25_terms(query_text) if len(term) > 1}
+        if use_bm25_overlap
+        else _query_terms(expanded)
+    )
+    by_id: dict[str, dict[str, Any]] = {}
+    scored: list[tuple[str, float]] = []
+    for rank, (identifier, bm25_score) in enumerate(lexical, 1):
+        chunk = chunks.get(identifier)
+        if chunk is None:
+            continue
+        meta = chunk.get("metadata") or {}
+        hit = {
+            "id": identifier,
+            "source": chunk.get("source", "?"),
+            "heading": chunk.get("heading", "?"),
+            "type": chunk.get("type", "content"),
+            "score": 0.0,
+            "vector_score": 0.0,
+            "lexical_match": True,
+            "bm25_score": float(bm25_score),
+            "text": chunk.get("text", ""),
+            **decode_metadata(meta),
+        }
+        _attach_lexical_evidence(hit, query_terms, use_bm25_terms=use_bm25_overlap)
+        by_id[identifier] = hit
+        # Map BM25 rank into the same calibrated range as RRF so coverage thresholds stay aligned.
+        calibrated = (2.0 / (60 + rank)) * min(1.0, float(bm25_score) / 8.0)
+        scored.append((identifier, calibrated))
+
+    if not scored:
+        return []
+    fused = _rerank_exact_identifiers(scored, by_id, query_text)
+    if not _ADVISORY_INTENT_RE.search(query_text):
+        fused = sorted(
+            fused,
+            key=lambda item: _topic_of(by_id.get(item[0], {})).startswith(_ADVISORY_TOPIC_PREFIXES),
+        )
+    if demote_frontmatter:
+        fused = sorted(
+            fused,
+            key=lambda item: by_id.get(item[0], {}).get("type") == "frontmatter",
+        )
+    maximum = fused[0][1] if fused else 1.0
+    output: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for identifier, fused_score in fused:
+        hit = by_id[identifier]
+        key = (hit["source"], hit["heading"])
+        if key in seen:
+            continue
+        seen.add(key)
+        result = {
+            "source": hit["source"],
+            "heading": hit["heading"],
+            "type": hit.get("type", "content"),
+            "score": round(fused_score / maximum, 4) if maximum else 0.0,
+            "raw_score": round(fused_score, 4),
+            "rank": len(output) + 1,
+            "text": hit["text"],
+        }
+        if include_metadata:
+            result.update(_metadata_output(hit, engine_version))
+        output.append(result)
+        if len(output) == top_k:
+            break
+    return output
+
+
 def query(
     query_text: str,
     top_k: int = 5,
@@ -165,16 +274,28 @@ def query(
     engine_version: str | None = None,
 ) -> list[dict]:
     """Search the knowledge base and preserve the 0.4 result structure."""
-    if profile not in {"hybrid", "vector"}:
-        raise ValueError("profile must be 'hybrid' or 'vector'")
+    if profile not in {"hybrid", "vector", "lexical"}:
+        raise ValueError("profile must be 'hybrid', 'vector', or 'lexical'")
     if top_k <= 0:
         return []
     root = Path(chroma_dir) if chroma_dir is not None else config.chroma_dir()
-    selected_model = config.resolve_model(model_name)
     config.check_ascii_path(root, "索引")
     generation = load_current(root)
     manifest = read_manifest(generation)
 
+    if profile == "lexical":
+        return _query_lexical(
+            query_text,
+            top_k=top_k,
+            root=root,
+            generation=generation,
+            manifest=manifest,
+            demote_frontmatter=demote_frontmatter,
+            include_metadata=include_metadata,
+            engine_version=engine_version,
+        )
+
+    selected_model = config.resolve_model(model_name)
     model = _model(selected_model, offline, embedder)
     _check_identity(manifest, selected_model, model)
 

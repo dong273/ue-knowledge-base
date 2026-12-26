@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 _WORD_RE = re.compile(r"[a-z0-9]+|[\u3400-\u9fff]", re.IGNORECASE)
+_BM25_RUN_RE = re.compile(r"[a-z0-9]+|[\u3400-\u9fff]+", re.IGNORECASE)
 _CAMEL_RE = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
 
 
@@ -25,6 +26,24 @@ def normalize(text: str) -> str:
 
 def terms(text: str) -> list[str]:
     return _WORD_RE.findall(normalize(text))
+
+
+def bm25_terms(text: str) -> list[str]:
+    """Tokenize ASCII words and CJK adjacent 2-grams for lightweight BM25.
+
+    Keeping ``terms()`` unchanged preserves grounding/coverage calibration
+    while giving Chinese project queries phrase-level lexical recall with
+    zero external tokenizer or embedding-model overhead.
+    """
+    output: list[str] = []
+    for token in _BM25_RUN_RE.findall(normalize(text)):
+        if token.isascii():
+            output.append(token)
+        elif len(token) == 1:
+            output.append(token)
+        else:
+            output.extend(token[i : i + 2] for i in range(len(token) - 1))
+    return output
 
 
 @lru_cache(maxsize=1)
@@ -124,9 +143,9 @@ def build_bm25(documents: list[dict], destination: Path) -> dict:
     lengths: list[float] = []
     for index, document in enumerate(documents):
         weighted: Counter[str] = Counter()
-        weighted.update({term: count * 3 for term, count in Counter(terms(document["heading"])).items()})
-        weighted.update({term: count * 2 for term, count in Counter(terms(_topic(document["source"]))).items()})
-        weighted.update(Counter(terms(document["text"])))
+        weighted.update({term: count * 3 for term, count in Counter(bm25_terms(document["heading"])).items()})
+        weighted.update({term: count * 2 for term, count in Counter(bm25_terms(_topic(document["source"]))).items()})
+        weighted.update(Counter(bm25_terms(document["text"])))
         length = float(sum(weighted.values())) or 1.0
         lengths.append(length)
         records.append(
@@ -135,7 +154,7 @@ def build_bm25(documents: list[dict], destination: Path) -> dict:
         for term, frequency in weighted.items():
             postings[term].append([index, float(frequency)])
     artifact = {
-        "version": 1,
+        "version": 2,
         "field_weights": {"heading": 3, "topic": 2, "body": 1},
         "documents": records,
         "average_length": sum(lengths) / len(lengths) if lengths else 0.0,
@@ -158,7 +177,7 @@ def _load_bm25(path: str, modified_ns: int) -> dict:
 def bm25_search(path: Path, query_text: str, limit: int = 30) -> list[tuple[str, float]]:
     stat = path.stat()
     index = _load_bm25(str(path), stat.st_mtime_ns)
-    query_terms = Counter(terms(query_text))
+    query_terms = Counter(bm25_terms(query_text))
     document_count = len(index["documents"])
     average_length = index["average_length"] or 1.0
     scores: dict[int, float] = defaultdict(float)
@@ -193,6 +212,36 @@ def corpus_vocabulary(bm25_path: Path) -> frozenset[str]:
     stat = bm25_path.stat()
     index = _load_bm25(str(bm25_path), stat.st_mtime_ns)
     return frozenset(index["postings"])
+
+
+def write_chunks_store(documents: list[dict], destination: Path) -> None:
+    """Persist chunk text and metadata for zero-model lexical retrieval."""
+    payload = {
+        document["id"]: {
+            "id": document["id"],
+            "source": document["source"],
+            "heading": document["heading"],
+            "type": document.get("type", "content"),
+            "text": document["text"],
+            "metadata": document.get("kb_metadata", {}),
+        }
+        for document in documents
+    }
+    destination.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+
+@lru_cache(maxsize=6)
+def _load_chunks_cached(path: str, modified_ns: int) -> dict[str, dict]:
+    del modified_ns
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def load_chunks_store(path: Path) -> dict[str, dict]:
+    stat = path.stat()
+    return _load_chunks_cached(str(path), stat.st_mtime_ns)
 
 
 _COMPOUND_IDENTIFIER_RE = re.compile(r"\b[A-Z]{2,}[a-z]\w*")
@@ -259,11 +308,17 @@ def ground_query_terms(text: str, vocabulary: frozenset[str]) -> dict[str, Any]:
     ]
 
     zh_matches: list[str] = []
-    phrases = sorted(
-        (phrase for phrase, _ in zh_dict() if len(phrase) >= 2),
-        key=len,
-        reverse=True,
-    )
+    phrase_set: set[str] = {
+        normalize(phrase)
+        for phrase, _ in zh_dict()
+        if len(normalize(phrase)) >= 2
+    }
+    for entry in glossary():
+        for alias in entry.get("aliases", []):
+            norm_alias = normalize(alias)
+            if _has_cjk(norm_alias) and len(norm_alias) >= 2:
+                phrase_set.add(norm_alias)
+    phrases = sorted(phrase_set, key=len, reverse=True)
     cjk_chars = 0
     for run in _CJK_RUN_RE.findall(normalized):
         cjk_chars += len(run)

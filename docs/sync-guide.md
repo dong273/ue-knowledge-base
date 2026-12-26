@@ -77,7 +77,7 @@ After any corpus change, the release gate must stay green (CI runs it):
 ```bash
 python -m build                                   # build wheel + sdist
 python scripts/verify_package.py dist/*.whl       # corpus in wheel == source corpus (hashes)
-python -m pytest tests/                           # incl. 119-file corpus + generated chunk checks
+python -m pytest tests/                           # incl. 130-file corpus + generated chunk checks
 ue-kb audit-corpus --scope public \
   --claim-ledger validation/corpus-audit.json \
   --evidence-manifest validation/artifacts/ue57/ue57-validation-evidence.json --json
@@ -87,7 +87,7 @@ ue-kb audit-corpus --scope public \
 
 `README.md` + `README.zh-CN.md`:
 
-- topic count (33) and document count (119) in the header/table/list
+- topic count (33) and document count (130) in the header/table/list
 - searchable chunk count only from a real `ue-kb build` run (the count
   depends on the embedding tokenizer, so it must never be guessed)
 

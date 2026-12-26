@@ -95,6 +95,7 @@ def cmd_build(args: argparse.Namespace) -> int:
             evidence_manifest=args.evidence_manifest,
             claim_ledger=args.claim_ledger,
             strict_provenance=args.strict_provenance,
+            lexical_only=getattr(args, "lexical_only", False),
             progress=lambda message: print(f"[*] {message}", file=sys.stderr),
         )
     except Exception as exc:
@@ -190,7 +191,8 @@ def _info(args: argparse.Namespace) -> dict:
         "manifest": manifest,
         "stale": stale,
         "model_matches": (
-            manifest["embedding"]["model"]
+            bool(manifest.get("lexical_only"))
+            or manifest["embedding"]["model"]
             == config.model_identity(config.resolve_model(args.model))
         ),
     }
@@ -559,6 +561,9 @@ def _cmd_serve(args: argparse.Namespace) -> int:
         indexes=indexes,
         model_name=args.model,
         top_k=args.top_k,
+        default_profile=args.profile,
+        engine_db=args.engine_db,
+        miss_log=args.miss_log,
     )
     return 0
 
@@ -589,6 +594,7 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--evidence-manifest", help="sanitized UE validation evidence JSON")
     build.add_argument("--claim-ledger", help="claim-level audit ledger JSON")
     build.add_argument("--strict-provenance", action="store_true", help="fail until every document is verified")
+    build.add_argument("--lexical-only", action="store_true", help="build BM25 + chunks.json only (no embedding model or ChromaDB)")
     build.add_argument("--json", action="store_true")
     build.set_defaults(func=cmd_build)
 
@@ -597,7 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     search.add_argument("--top-k", type=int, default=5)
     search.add_argument("--db")
     search.add_argument("--model", default=None, help=_MODEL_HELP)
-    search.add_argument("--profile", choices=("hybrid", "vector"), default="hybrid")
+    search.add_argument("--profile", choices=("hybrid", "vector", "lexical"), default="hybrid")
     search.add_argument(
         "--demote-frontmatter", action="store_true",
         help="rank topic-summary chunks (type=frontmatter) below content chunks",
@@ -641,7 +647,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     federated.add_argument("--top-k", type=int, default=5)
     federated.add_argument("--model", default=None, help=_MODEL_HELP)
-    federated.add_argument("--profile", choices=("hybrid", "vector"), default="hybrid")
+    federated.add_argument("--profile", choices=("hybrid", "vector", "lexical"), default="hybrid")
     federated.add_argument("--demote-frontmatter", action="store_true")
     federated.add_argument("--online", action="store_true")
     federated.add_argument("--json", action="store_true")
@@ -671,6 +677,9 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--index", action="append", help="named index for federated MCP: name=path")
     serve.add_argument("--model", default=None, help=_MODEL_HELP)
     serve.add_argument("--top-k", type=int, default=5)
+    serve.add_argument("--profile", choices=("hybrid", "vector", "lexical"), default="hybrid")
+    serve.add_argument("--engine-db", default=os.environ.get("UE_KB_ENGINE_DB"), help="optional SQLite FTS5 engine API database")
+    serve.add_argument("--miss-log", default=os.environ.get("UE_KB_MISS_LOG"), help="optional JSONL path for low/no-coverage query logs")
     serve.set_defaults(func=_cmd_serve)
 
     download = subcommands.add_parser("download-model", help="cache the embedding model")
