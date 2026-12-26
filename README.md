@@ -14,9 +14,22 @@
 
 ## Quick start
 
-```bash
-pip install ue-knowledge-base   # install
+**Latest from GitHub `main` (recommended — 130 docs, zero-model lexical mode, CJK 2-gram BM25, `ue_kb_engine_api`):**
 
+```bash
+# Always install or refresh from the latest main commit
+pip install --upgrade --force-reinstall "git+https://github.com/dong273/ue-knowledge-base.git"
+
+# Or clone and update in place
+git clone --depth 1 https://github.com/dong273/ue-knowledge-base.git && cd ue-knowledge-base && pip install -e .
+git pull --ff-only origin main && ue-kb build --force   # add --lexical-only for zero-model mode
+```
+
+> Note: `pip install ue-knowledge-base` installs PyPI `v0.7.0` (the earlier 90-doc release) until the next PyPI publish.
+
+**Standard hybrid mode (BGE + BM25 + ChromaDB):**
+
+```bash
 ue-kb download-model            # one-time ~100MB model (auto-falls back to hf-mirror)
 ue-kb build                     # build the index (~1 min, fully offline from here)
 ue-kb query "GAS ability cooldown"
@@ -26,7 +39,19 @@ ue-kb query "GAS ability cooldown" --envelope --engine-version 5.8 \
   --json                                          # coverage + per-hit engine-version verdicts
 UE_KB_MODEL=~/.cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots/<rev> \
   ue-kb query "GAS cooldown"   # local model, no Hub lookups
+```
 
+**Low-RAM zero-model mode (BM25 + CJK 2-gram, no model download, ~54 MB private RAM):**
+
+```bash
+ue-kb build --lexical-only      # builds bm25.json + chunks.json only (skips torch/chromadb)
+ue-kb query "GAS ability cooldown" --profile lexical --json
+ue-kb serve --profile lexical --engine-db <engine_api.sqlite>   # optional local UE header FTS5
+```
+
+**Agent setup & self-check:**
+
+```bash
 ue-kb skill verify --json       # 3-state self check: install / MCP handshake / real query
 ue-kb skill config --client codex --write   # merge the MCP server into .codex/config.toml
 ue-kb skill install --target claude-code    # drop SKILL.md into .claude/skills/
@@ -64,7 +89,7 @@ flowchart LR
 
 Public and private project corpora are built and stored separately; a project index is optional. Federation preserves per-index coverage and result groups without comparing scores across indexes. See the [implementation](src/ue_knowledge/federation.py) and [CLI reference](#cli-reference).
 
-**Current package: [v0.7.0 on PyPI](https://pypi.org/project/ue-knowledge-base/0.7.0/).** Recorded audit and release gates are documented in the [release checklist](docs/releasing.md).
+**PyPI release: [v0.7.0](https://pypi.org/project/ue-knowledge-base/0.7.0/) (90 docs) · GitHub `main`: 130 docs / 33 topics, zero-model lexical mode, CJK 2-gram BM25, optional SQLite FTS5 `ue_kb_engine_api`.** Recorded audit and release gates are documented in the [release checklist](docs/releasing.md).
 
 ## Why this exists
 
@@ -83,19 +108,29 @@ materials/rendering, module build system, editor tools, editor Python automation
 
 ## Highlights
 
-- 130 original documents (128 English, 2 bilingual; Chinese query support spans
-  all 33 topics via the glossary), split into Markdown-aware chunks
-  of at most 384 embedding tokens; the release verifier generates and checks
-  the exact chunk count instead of keeping a stale number in this README
+- 130 original documents across 33 topics (128 English, 2 bilingual; Chinese
+  query support spans all 33 topics via `glossary.json` + `zh_dict.json`),
+  split into Markdown-aware chunks of at most 384 embedding tokens; the release
+  verifier generates and checks the exact chunk count instead of keeping a stale
+  number in this README
 - Chinese terminology expansion + spoken-Chinese phrase dictionary
-  (`zh_dict.json`, every concept grounded in the corpus vocabulary) +
-  vector/BM25 RRF fusion. The held-out gate (64 queries, 2 per topic)
-  reached **100% Chinese / 100% English Recall@3** on the current corpus;
-  an independent set of **31 natural spoken-Chinese queries** (no
-  glossary-alias wording) scores **93.5% Recall@3** against the 25.8%
-  vector-only baseline. The same harness reports the tuning split so
-  alias-shaped queries cannot inflate the numbers (see
-  `scripts/evaluate_retrieval.py`)
+  (`zh_dict.json`, 139 phrases grounded in the corpus vocabulary) + CJK alias
+  grounding + vector/BM25 RRF fusion. The held-out gate (**66 queries**, 2 per
+  topic) reached **100% Chinese / 100% English Recall@3** and **81.8% passage
+  Recall@3**; an independent set of **31 natural spoken-Chinese queries** (no
+  glossary-alias wording) scores **90.3% Recall@3** against the 25.8%
+  vector-only baseline; coverage & abstention regression passes **114/114
+  (0% unsupported false positives)**. The same harness reports the tuning split
+  so alias-shaped queries cannot inflate the numbers (see
+  `scripts/evaluate_retrieval.py` and `scripts/evaluate_coverage.py`)
+- Low-RAM zero-model mode (`--profile lexical` + `ue-kb build --lexical-only`):
+  pure BM25 with ASCII + CJK 2-gram tokenization over `bm25.json` /
+  `chunks.json`, never importing `torch` or `chromadb` (~54 MB private RAM vs
+  ~2 GB with the embedding stack)
+- Optional read-only SQLite FTS5 engine-header lookup (`ue_kb_engine_api` via
+  `--engine-db`), query miss logging (`--miss-log`), and automatic
+  `project_fallback` cascade to separate project indexes on project-private
+  questions
 - No API key, no tokens, no server — `pip install` and go
 - Embedding + retrieval happen locally; code never leaves your machine
 - Every command supports `--json`; patterns for Hermes / Claude Code /
@@ -116,14 +151,18 @@ git clone --depth 1 https://gh-proxy.com/https://github.com/dong273/ue-knowledge
 # 2. Install dependencies (Tsinghua PyPI mirror)
 pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
 
-# 3. Download the model (mirror fallback is automatic)
+# 3. Build the index (pick ONE mode)
+#   Option A — low-RAM zero-model mode (skips model download, ~54 MB RAM)
+ue-kb build --lexical-only
+ue-kb query "GAS ability cooldown" --profile lexical
+
+#   Option B — standard hybrid mode (auto hf-mirror fallback)
 ue-kb download-model
-
-# 4. Build the index (fully local; offline from here on)
 ue-kb build
-
-# 5. Search
 ue-kb query "GAS ability cooldown"
+
+# Later updates from main:
+git pull --ff-only origin main && ue-kb build --force   # or --lexical-only
 ```
 
 ## CLI reference
@@ -131,8 +170,10 @@ ue-kb query "GAS ability cooldown"
 | Command | Description | Example |
 | --- | --- | --- |
 | `ue-kb build` | Chunk + embed a named public or project corpus into ChromaDB | `ue-kb build --scope public --force` |
+| `ue-kb build --lexical-only` | Build `bm25.json` + `chunks.json` only (zero model download, no ChromaDB/PyTorch) | `ue-kb build --lexical-only --force` |
 | `ue-kb build --append` | Snapshot sync: add new chunks, replace edits and remove stale chunks; never append project content to a public snapshot | `ue-kb build --scope project --append` |
 | `ue-kb query "..."` | Hybrid search by default; top-k hits with source + heading | `ue-kb query "角色移动 速度衰减" --top-k 5` |
+| `ue-kb query --profile lexical` | Zero-model BM25 + CJK 2-gram search (low-RAM mode) | `ue-kb query "PreLoadScreen" --profile lexical` |
 | `ue-kb query --profile vector` | Fall back to 0.4-style vector-only ranking | `ue-kb query "GAS" --profile vector` |
 | `ue-kb query --demote-frontmatter` | List content chunks before topic-summary chunks; fusion scores unchanged | `ue-kb query "GAS" --demote-frontmatter` |
 | `ue-kb query --envelope` | Add `coverage` and evidence metadata; `none` answers abstain instead of returning misleading hits | `ue-kb query "project H1" --envelope --json` |
@@ -141,8 +182,8 @@ ue-kb query "GAS ability cooldown"
 | `ue-kb info` | Manifest, generation, staleness and model-match status | `ue-kb info --json` |
 | `ue-kb doctor` | Read-only package, index and MCP runtime diagnostics | `ue-kb doctor --json --mcp-smoke` |
 | `ue-kb download-model` | One-time embedding model download | `ue-kb download-model` |
-| `ue-kb serve` | MCP stdio server: load the model once, answer queries in process (fast agent loops) | `ue-kb serve` |
-| `ue-kb serve` tools | MCP tools: `ue_kb_query`, `ue_kb_federated_query`, `ue_kb_info`, `ue_kb_topics`, `ue_kb_glossary` + `resources/list` / `resources/read` | via any MCP client |
+| `ue-kb serve` | MCP stdio server: load once per session (`--profile lexical --engine-db <sqlite> --miss-log <jsonl>` for low-RAM mode + engine header FTS5 + miss logging) | `ue-kb serve --profile lexical` |
+| `ue-kb serve` tools | MCP tools: `ue_kb_query`, `ue_kb_federated_query`, `ue_kb_info`, `ue_kb_topics`, `ue_kb_glossary`, plus optional `ue_kb_engine_api` (with `--engine-db`) and `resources/list` / `resources/read` | via any MCP client |
 | `--json` | Machine-readable output (agents) | `ue-kb query "..." --json` |
 | `--db <dir>` | Custom chroma dir (default: user data dir, see FAQ) | `ue-kb build --db C:/uekb/.chroma_db` |
 | `--source <dir>` | Custom corpus dir (bundled public corpus by default) | `ue-kb build --source my-docs/` |
@@ -226,9 +267,21 @@ locally and **not redistributed**, out of respect for Epic's copyright).
   state, silent failure diagnosis, PIE visual capture channels, log-tail
   evidence caliber, minimized editor throttling, Blueprint graph authoring
   pitfalls, runtime collision refresh, same-frame input taps, timing-sensitive
-  evidence); corpus now 99 documents (119 after the 5.8 and project-derived pages) with CI corpus contracts aligned (newer
-  behavioral sections carry pending evidence status in the claim ledger until
-  harness coverage lands)
+  evidence); corpus reached 99 documents (119 after the 5.8 and project-derived
+  pages) with CI corpus contracts aligned (newer behavioral sections carry
+  pending evidence status in the claim ledger until harness coverage lands)
+- **2026-12 refresh (latest on main)** — 11 new UE 5.7.4 production reference
+  pages (`119 → 130` documents across 33 topics: `PreLoadScreen`,
+  `GameUserSettings`/UI shell, frontend input modes & `WM_INPUT` caveats,
+  MetaSound single-clock adaptive music, static mesh normal/tangent audit,
+  coplanar Z-fighting prevention & scan, `MovieSceneCapture`/CVar debug
+  subsystem, lighting warmth & ghosting audit, mechanism interfaces & collision
+  audit, procedural sight cone & camera occlusion, Rider/UBT & packaged NonUFS
+  staging); zero-model `--profile lexical` + `--lexical-only` low-RAM mode
+  (~54 MB private RAM), BM25 v2 CJK 2-grams, CJK `glossary.json` grounding fix,
+  optional stdlib SQLite FTS5 `ue_kb_engine_api`, `--miss-log`, and
+  `project_fallback` auto-cascade; `zh_dict.json` expanded to 139 phrases
+  (266 grounded concepts); coverage & abstention regression 114/114 (0% FP)
 - **next candidates** — agent write-back protocol (verified material routes
   back into the corpus through the publish pipeline; see
   `docs/agent-integration.md` Codex section), more bilingual topics,

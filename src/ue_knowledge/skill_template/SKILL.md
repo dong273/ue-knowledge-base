@@ -1,6 +1,6 @@
 ---
 name: ue-knowledge-base
-description: Use before implementing or debugging Unreal Engine systems: query a local, offline UE knowledge base (119 original documents, 33 topics) and cite evidence. Refuses when the corpus has no coverage instead of guessing.
+description: Use before implementing or debugging Unreal Engine systems: query a local, offline UE knowledge base (130 original documents, 33 topics) and cite evidence. Refuses when the corpus has no coverage instead of guessing.
 ---
 
 # UE Knowledge Base
@@ -14,9 +14,9 @@ in reviewed material instead of model memory.
 
 This skill drives a local Python package; nothing leaves the machine.
 
-- Python 3.10–3.12 (`pip install ue-knowledge-base`)
-- One-time model download: `ue-kb download-model` (~100 MB)
-- One-time index build: `ue-kb build` (~1 min, then fully offline)
+- Python 3.10–3.12 (`pip install ue-knowledge-base` for PyPI `v0.7.0`, or `pip install --upgrade --force-reinstall "git+https://github.com/dong273/ue-knowledge-base.git"` for the latest 130-doc `main` build)
+- Standard hybrid mode: `ue-kb download-model` (~100 MB) and `ue-kb build` (~1 min, then fully offline)
+- Low-RAM zero-model mode: `ue-kb build --lexical-only` and query with `--profile lexical` (no model download needed)
 - No API key, no network at query time, no code upload
 
 The skill does not assume the package is installed. If `ue-kb` is missing,
@@ -69,6 +69,8 @@ CLI per query:
 
 - `ue_kb_query(query, envelope=true, engine_version="5.7")`
 - `ue_kb_info` (index status), `ue_kb_topics`, `ue_kb_glossary`
+- `ue_kb_engine_api` (optional read-only UE header FTS5 lookup when started with `--engine-db`)
+- Pass `--profile lexical` to `ue-kb serve` for zero-model low-RAM mode
 
 Register it once:
 
